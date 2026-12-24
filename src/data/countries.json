@@ -1,0 +1,784 @@
+[
+  {
+    "id": "germany",
+    "countryCode": "DE",
+    "countryName": "Germany",
+    "flag": "🇩🇪",
+    "region": "Europe",
+    "coordinates": {
+      "lat": 51.1657,
+      "lng": 10.4515
+    },
+    "greeting": {
+      "local": "Frohe Weihnachten!",
+      "pronunciation": "FROH-eh VY-nakh-ten",
+      "english": "Merry Christmas!"
+    },
+    "introduction": "In December, German town squares turn into lantern-lit villages scented with roasted almonds, spruce needles, and warm mulled spices—a quiet, timeless rhythm of Advent.",
+    "heroImage": {
+      "url": "/images/german1.jpg",
+      "alt": "Traditional German Christmas market illuminated at dusk with wooden stalls",
+      "location": "Nuremberg & Dresden",
+      "edition": "Christmas Edition"
+    },
+    "traditions": [
+      {
+        "icon": "lantern",
+        "title": "Weihnachtsmarkt Evenings",
+        "description": "Historic town-square markets open in late November, where artisans sell hand-carved wooden ornaments, glass baubles, and warm Glühwein under strings of amber light."
+      },
+      {
+        "icon": "candle",
+        "title": "The Advent Wreath & Calendar",
+        "description": "Families light one new candle on an evergreen Adventskranz each Sunday leading up to Christmas, while children open numbered doors on Advent calendars each morning."
+      },
+      {
+        "icon": "tree",
+        "title": "Heiligabend Unveiling",
+        "description": "In many households, the Christmas tree is decorated on December 24 and unveiled on Christmas Eve alongside carols and gift exchanges."
+      }
+    ],
+    "festiveFoods": [
+      {
+        "name": "Christstollen",
+        "description": "Dense, buttery fruit bread folded with candied citrus, raisins, and marzipan, dusted thickly with powdered sugar.",
+        "context": "Historically linked to Dresden, where bakers have refined the recipe for centuries.",
+        "image": "/images/germanfood1.jpg"
+      },
+      {
+        "name": "Lebkuchen & Glühwein",
+        "description": "Soft spiced gingerbread cookies paired with steaming mugs of mulled red wine infused with clove, cinnamon, and orange peel.",
+        "context": "Served at nearly every regional market throughout Advent.",
+        "image": "/images/germanFood2.png"
+      }
+    ],
+    "culturalFact": "Germany is closely linked to the rise of the modern Christmas tree tradition, with documented evergreen trees decorated inside homes appearing in the Alsace region in the 16th century.",
+    "celebration3D": "tree"
+  },
+  {
+    "id": "japan",
+    "countryCode": "JP",
+    "countryName": "Japan",
+    "flag": "🇯🇵",
+    "region": "Asia",
+    "coordinates": {
+      "lat": 36.2048,
+      "lng": 138.2529
+    },
+    "greeting": {
+      "local": "メリークリスマス!",
+      "pronunciation": "Merī Kurisumasu!",
+      "english": "Merry Christmas!"
+    },
+    "introduction": "Rather than a quiet religious holiday, Christmas in Japan shimmers as a joyful, romantic winter festival of glowing avenues, delicate strawberry cakes, and playful modern customs.",
+    "heroImage": {
+      "url": "/images/japan1.png",
+      "alt": "Glowing winter evening illuminations in Tokyo",
+      "location": "Tokyo & Kobe",
+      "edition": "Christmas Edition"
+    },
+    "traditions": [
+      {
+        "icon": "sparkles",
+        "title": "Winter Illuminations",
+        "description": "Major boulevards, parks, and department stores across Tokyo, Osaka, and Kobe transform into shimmering tunnels of gold and icy-blue light displays."
+      },
+      {
+        "icon": "gift",
+        "title": "Romantic Christmas Eve",
+        "description": "Christmas Eve is widely enjoyed like Valentine’s Day—couples book special dinner courses and stroll beneath the illuminated trees."
+      },
+      {
+        "icon": "bell",
+        "title": "Holiday Choirs & Concerts",
+        "description": "Beethoven’s Ninth Symphony (Daiku) is performed in concert halls nationwide each December, uniting thousands of amateur singers."
+      }
+    ],
+    "festiveFoods": [
+      {
+        "name": "Kurisumasu Kēki",
+        "description": "An airy, lightly sweetened sponge cake layered with fresh whipped cream and bright red strawberries.",
+        "context": "Bakeries across Japan take pre-orders weeks ahead for this iconic December centerpiece.",
+        "image": "/images/japanfood1.png"
+      },
+      {
+        "name": "Festive Fried Chicken",
+        "description": "Crispy holiday buckets pre-ordered from KFC alongside sparkling drinks and side dishes.",
+        "context": "A uniquely Japanese seasonal tradition embraced by millions of households.",
+        "image": "/images/japanfood2.png"
+      }
+    ],
+    "culturalFact": "A wildly successful 1974 marketing campaign called \"Kurisumasu ni wa Kentakkii\" (Kentucky for Christmas!) helped turn KFC into one of Japan’s most recognizable Christmas traditions.",
+    "celebration3D": "lantern"
+  },
+  {
+    "id": "india",
+    "countryCode": "IN",
+    "countryName": "India",
+    "flag": "🇮🇳",
+    "region": "Asia",
+    "coordinates": {
+      "lat": 20.5937,
+      "lng": 78.9629
+    },
+    "greeting": {
+      "local": "शुभ क्रिसमस / Merry Christmas!",
+      "pronunciation": "Shubh Kris-mas",
+      "english": "Merry Christmas!"
+    },
+    "introduction": "Across India, Christmas is expressed in a rich tapestry of regional colors—handmade paper stars glowing over verandas, candlelit midnight Masses, and warm neighborhood sharing.",
+    "heroImage": {
+      "url": "/images/india1.png",
+      "alt": "Warm glowing Christmas stars and church lights at night",
+      "location": "Goa, Kerala & Kolkata",
+      "edition": "Christmas Edition"
+    },
+    "traditions": [
+      {
+        "icon": "star",
+        "title": "Glowing Paper Stars",
+        "description": "In Kerala, Goa, and many coastal towns, families hang luminous geometric paper stars (nakshatras) outside their homes to welcome the season."
+      },
+      {
+        "icon": "music",
+        "title": "Midnight Mass & Carols",
+        "description": "Churches fill with music in Hindi, Konkani, Malayalam, Tamil, and English, while carol groups visit neighbors through the evening."
+      },
+      {
+        "icon": "tree",
+        "title": "Regional Festive Trees",
+        "description": "Where evergreen pines are uncommon, families warmly decorate mango or banana trees with lights, ribbons, and homemade ornaments."
+      }
+    ],
+    "festiveFoods": [
+      {
+        "name": "Rich Spiced Plum Cake",
+        "description": "Dark, fragrant cake studded with soaked dried fruits, warm spices, and toasted nuts.",
+        "context": "A beloved centerpiece shared across Christian households and local bakeries nationwide.",
+        "image": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "name": "Goan Kuswar Platter",
+        "description": "Hand-shaped holiday sweets including kulkuls, rose cookies, and crescent-shaped neureos.",
+        "context": "A regional Goan and Mangalorean tradition prepared together by families and gifted to neighbors.",
+        "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80"
+      }
+    ],
+    "culturalFact": "While Christian communities form a small share of India’s population, Christmas is a national gazetted holiday warmly joined by friends and neighbors of many faiths.",
+    "celebration3D": "star"
+  },
+  {
+    "id": "mexico",
+    "countryCode": "MX",
+    "countryName": "Mexico",
+    "flag": "🇲🇽",
+    "region": "North America",
+    "coordinates": {
+      "lat": 23.6345,
+      "lng": -102.5528
+    },
+    "greeting": {
+      "local": "¡Feliz Navidad!",
+      "pronunciation": "feh-LEES nah-vee-DAHD",
+      "english": "Merry Christmas!"
+    },
+    "introduction": "Warm, musical, and deeply communal, Mexico’s Christmas unfolds over weeks of candlelit processions, glowing crimson poinsettias, and late-night family feasts.",
+    "heroImage": {
+      "url": "/images/mexico1.png",
+      "alt": "Colourful festive ornaments and warm holiday glow",
+      "location": "Oaxaca & Mexico City",
+      "edition": "Christmas Edition"
+    },
+    "traditions": [
+      {
+        "icon": "candle",
+        "title": "Las Posadas Processions",
+        "description": "Starting December 16, nine evenings of singing, candlelight, and neighborhood gatherings reenact Mary and Joseph’s search for shelter."
+      },
+      {
+        "icon": "star",
+        "title": "Seven-Pointed Piñatas",
+        "description": "Children break brightly decorated star piñatas filled with seasonal fruit, nuts, and sweets during community Posadas."
+      },
+      {
+        "icon": "sparkles",
+        "title": "Intricate Nacimientos",
+        "description": "Families craft elaborate nativity scenes that often stay on display until Día de los Reyes on January 6."
+      }
+    ],
+    "festiveFoods": [
+      {
+        "name": "Tamales & Bacalao",
+        "description": "Steaming corn-husk tamales filled with slow-cooked meats or sweet fruits, served alongside festive salted cod on Nochebuena.",
+        "context": "Prepared in large family batches on Christmas Eve.",
+        "image": "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "name": "Ponche Navideño",
+        "description": "Fragrant hot fruit punch simmered with tejocotes, guava, hibiscus flowers, cinnamon, and sugarcane.",
+        "context": "Poured into clay mugs during cool December evenings at Las Posadas.",
+        "image": "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=800&q=80"
+      }
+    ],
+    "culturalFact": "The iconic red poinsettia flower (Nochebuena) is native to Mexico and was first woven into Christmas celebrations there centuries ago.",
+    "celebration3D": "bell"
+  },
+  {
+    "id": "finland",
+    "countryCode": "FI",
+    "countryName": "Finland",
+    "flag": "🇫🇮",
+    "region": "Europe",
+    "coordinates": {
+      "lat": 61.9241,
+      "lng": 25.7482
+    },
+    "greeting": {
+      "local": "Hyvää Joulua!",
+      "pronunciation": "HOO-vaa YOH-loo-ah",
+      "english": "Merry Christmas!"
+    },
+    "introduction": "Hushed snow-laden forests, the warm steam of a Christmas Eve sauna, and thousands of glowing candles define Finland’s deeply serene holiday season.",
+    "heroImage": {
+      "url": "/images/finland1.png",
+      "alt": "Snow-covered pine forest under crisp Nordic winter light",
+      "location": "Rovaniemi & Turku",
+      "edition": "Christmas Edition"
+    },
+    "traditions": [
+      {
+        "icon": "candle",
+        "title": "Christmas Eve Sauna",
+        "description": "Taking a peaceful afternoon sauna before dinner is a cherished way for Finnish families to unwind and welcome the holiday."
+      },
+      {
+        "icon": "bell",
+        "title": "Declaration of Christmas Peace",
+        "description": "At noon on December 24, the historic Declaration of Christmas Peace is read aloud from Turku and watched by families across the country."
+      },
+      {
+        "icon": "sparkles",
+        "title": "Candlelit Cemeteries",
+        "description": "As twilight settles, communities place softly glowing candles in the snow to honor departed loved ones."
+      }
+    ],
+    "festiveFoods": [
+      {
+        "name": "Riisipuuro",
+        "description": "Warm, creamy rice porridge dusted with cinnamon and sugar, with one single almond hidden inside.",
+        "context": "Whoever finds the almond is said to enjoy good luck in the coming year.",
+        "image": "https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "name": "Joulutorttu & Glögi",
+        "description": "Flaky star-shaped puff pastries filled with spiced plum jam, served alongside warm berry glögi.",
+        "context": "Enjoyed throughout Advent as winter afternoons grow short.",
+        "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80"
+      }
+    ],
+    "culturalFact": "Santa’s Finnish name, Joulupukki, literally translates to \"Yule Goat\"—a playful echo of older Nordic winter solstice folklore.",
+    "celebration3D": "snowflake"
+  },
+  {
+    "id": "iceland",
+    "countryCode": "IS",
+    "countryName": "Iceland",
+    "flag": "🇮🇸",
+    "region": "Europe",
+    "coordinates": {
+      "lat": 64.9631,
+      "lng": -19.0208
+    },
+    "greeting": {
+      "local": "Gleðileg jól!",
+      "pronunciation": "GLEH-thee-leh yohl",
+      "english": "Merry Christmas!"
+    },
+    "introduction": "Under long northern skies occasionally lit by auroras, Iceland turns December into a haven of storytelling, freshly printed books, and playful mountain folklore.",
+    "heroImage": {
+      "url": "/images/iceland1.png",
+      "alt": "Northern lights shimmering above a quiet snowy Icelandic landscape",
+      "location": "Reykjavík & Akureyri",
+      "edition": "Christmas Edition"
+    },
+    "traditions": [
+      {
+        "icon": "book",
+        "title": "Jólabókaflóðið (Book Flood)",
+        "description": "Families exchange newly published books on Christmas Eve and spend the cozy night reading together with hot chocolate."
+      },
+      {
+        "icon": "gift",
+        "title": "The 13 Yule Lads",
+        "description": "For 13 nights before Christmas, children leave a shoe on their windowsill to receive small treats from thirteen mischievous folklore brothers."
+      },
+      {
+        "icon": "sparkles",
+        "title": "Bells at 6 p.m.",
+        "description": "When church bells chime at six on December 24, Iceland officially welcomes Jól with candlelit dinners and quiet joy."
+      }
+    ],
+    "festiveFoods": [
+      {
+        "name": "Laufabrauð",
+        "description": "Paper-thin, crisp flatbread intricately hand-carved with geometric leaf patterns before frying.",
+        "context": "Often made together by multiple generations in a single afternoon.",
+        "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "name": "Hangikjöt & Malt og Appelsín",
+        "description": "Savory smoked lamb paired with caramelized potatoes and a sweet blend of malt drink and orange soda.",
+        "context": "A quintessential Icelandic holiday pairing.",
+        "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
+      }
+    ],
+    "culturalFact": "Iceland publishes more books per capita than almost any other country—a love of literature kept vibrantly alive by the Christmas Book Flood.",
+    "celebration3D": "aurora"
+  },
+  {
+    "id": "australia",
+    "countryCode": "AU",
+    "countryName": "Australia",
+    "flag": "🇦🇺",
+    "region": "Oceania",
+    "coordinates": {
+      "lat": -25.2744,
+      "lng": 133.7751
+    },
+    "greeting": {
+      "local": "Merry Christmas!",
+      "english": "Merry Christmas!"
+    },
+    "introduction": "With golden summer light stretching late into the evening, Australia trades wool scarves for twilight park concerts, ocean breezes, and long tables of fresh seafood.",
+    "heroImage": {
+      "url": "/images/austrelia1.png",
+      "alt": "Sunny Australian coastal skyline in summer",
+      "location": "Sydney & Melbourne",
+      "edition": "Christmas Edition"
+    },
+    "traditions": [
+      {
+        "icon": "candle",
+        "title": "Carols by Candlelight",
+        "description": "Communities gather on warm lawns at dusk with picnic blankets and glowing candles to sing classic carols together."
+      },
+      {
+        "icon": "sparkles",
+        "title": "Coastal Christmas Day",
+        "description": "Many families enjoy morning swims, backyard cricket, and open-air barbecues in the bright summer sunshine."
+      },
+      {
+        "icon": "music",
+        "title": "Boxing Day Sport",
+        "description": "December 26 brings the beloved Boxing Day Test cricket match and the start of the Sydney to Hobart yacht race."
+      }
+    ],
+    "festiveFoods": [
+      {
+        "name": "Chilled Prawns & Seafood",
+        "description": "Fresh local prawns, oysters, and crisp summer salads shared beside the barbecue or ocean.",
+        "context": "A lighter regional adaptation suited to Australia’s December heat.",
+        "image": "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "name": "Summer Pavlova",
+        "description": "Crisp, cloud-like meringue crowned with whipped cream, mango, berries, and tangy passionfruit.",
+        "context": "A proud centerpiece of Australian Christmas tables.",
+        "image": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80"
+      }
+    ],
+    "culturalFact": "Carols by Candlelight began in Melbourne in 1938 when a radio announcer saw an elderly woman listening to carols alone by candlelight and invited the city to sing together.",
+    "celebration3D": "sun"
+  },
+  {
+    "id": "uk",
+    "countryCode": "GB",
+    "countryName": "United Kingdom",
+    "flag": "🇬🇧",
+    "region": "Europe",
+    "coordinates": {
+      "lat": 55.3781,
+      "lng": -3.436
+    },
+    "greeting": {
+      "local": "Happy Christmas!",
+      "english": "Merry Christmas!"
+    },
+    "introduction": "Historic high streets strung with golden light, candlelit choral services, paper crowns at dinner, and brisk Boxing Day walks define Britain’s cozy winter celebration.",
+    "heroImage": {
+      "url": "/images/uk3.jpg",
+      "alt": "Festive London street glowing with classic golden Christmas lights",
+      "location": "London & Edinburgh",
+      "edition": "Christmas Edition"
+    },
+    "traditions": [
+      {
+        "icon": "gift",
+        "title": "Pulling Christmas Crackers",
+        "description": "Each place setting holds a festive paper cracker that snaps open to reveal a paper crown, a small trinket, and a lighthearted joke."
+      },
+      {
+        "icon": "music",
+        "title": "Nine Lessons & Carols",
+        "description": "Choirs across the country perform timeless carols in candlelit cathedrals, churches, and town halls."
+      },
+      {
+        "icon": "compass",
+        "title": "Boxing Day Walks",
+        "description": "On December 26, families head out for crisp countryside or coastal walks before returning home for leftovers."
+      }
+    ],
+    "festiveFoods": [
+      {
+        "name": "Mince Pies",
+        "description": "Warm shortcrust pastry tarts filled with fragrant spiced dried fruit, citrus zest, and winter aromatics.",
+        "context": "Traditionally left out on Christmas Eve alongside a drink for Father Christmas.",
+        "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "name": "Roast Dinner & Pudding",
+        "description": "Roast turkey with crispy potatoes and gravy, followed by rich steamed Christmas pudding with brandy butter.",
+        "context": "The classic centerpiece of British Christmas Day.",
+        "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
+      }
+    ],
+    "culturalFact": "The very first commercial Christmas card was printed in London in 1843, launching a holiday tradition still exchanged around the world.",
+    "celebration3D": "gift"
+  },
+  {
+    "id": "philippines",
+    "countryCode": "PH",
+    "countryName": "Philippines",
+    "flag": "🇵🇭",
+    "region": "Asia",
+    "coordinates": {
+      "lat": 12.8797,
+      "lng": 121.774
+    },
+    "greeting": {
+      "local": "Maligayang Pasko!",
+      "pronunciation": "mah-lee-GAH-yahng PAHS-koh",
+      "english": "Merry Christmas!"
+    },
+    "introduction": "Nowhere does Christmas arrive earlier or glow more warmly than in the Philippines, where music and star-shaped parol lanterns illuminate streets from September onward.",
+    "heroImage": {
+      "url": "/images/philipines3.png",
+      "alt": "Glowing star lanterns illuminating a festive night",
+      "location": "San Fernando & Manila",
+      "edition": "Christmas Edition"
+    },
+    "traditions": [
+      {
+        "icon": "star",
+        "title": "Handcrafted Parol Lanterns",
+        "description": "Bamboo and capiz-shell star lanterns adorn windows and avenues, symbolizing the Star of Bethlehem."
+      },
+      {
+        "icon": "bell",
+        "title": "Simbang Gabi Dawn Masses",
+        "description": "Communities gather for nine consecutive pre-dawn Masses leading up to Christmas Eve, often followed by warm street-side treats."
+      },
+      {
+        "icon": "music",
+        "title": "The '-ber' Months",
+        "description": "As soon as September begins, carols play in public spaces and families begin preparing festive decorations."
+      }
+    ],
+    "festiveFoods": [
+      {
+        "name": "Puto Bumbóng",
+        "description": "Warm purple glutinous rice steamed in bamboo tubes and topped with butter, muscovado sugar, and grated coconut.",
+        "context": "Sold outside churches right after Simbang Gabi dawn Masses.",
+        "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "name": "Noche Buena Feast",
+        "description": "Crispy roasted lechón, sweet hamón, queso de bola, and Filipino spaghetti shared past midnight.",
+        "context": "The joyful centerpiece meal on Christmas Eve.",
+        "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
+      }
+    ],
+    "culturalFact": "The city of San Fernando hosts the Giant Lantern Festival each December, showcasing massive rotating parols with thousands of synchronized lights.",
+    "celebration3D": "star"
+  },
+  {
+    "id": "italy",
+    "countryCode": "IT",
+    "countryName": "Italy",
+    "flag": "🇮🇹",
+    "region": "Europe",
+    "coordinates": {
+      "lat": 41.8719,
+      "lng": 12.5674
+    },
+    "greeting": {
+      "local": "Buon Natale!",
+      "pronunciation": "Bwohn nah-TAH-leh",
+      "english": "Merry Christmas!"
+    },
+    "introduction": "Artisanal nativity scenes, centuries-old recipes, and warm candlelit gatherings make Italy’s Christmas feel like stepping inside a living Renaissance painting.",
+    "heroImage": {
+      "url": "/images/italy3.png",
+      "alt": "Warm candlelight and celebratory Italian winter gathering",
+      "location": "Naples, Milan & Rome",
+      "edition": "Christmas Edition"
+    },
+    "traditions": [
+      {
+        "icon": "sparkles",
+        "title": "Artisanal Presepi",
+        "description": "Handcrafted nativity scenes are treasured family heirlooms, celebrated especially along Naples’ Via San Gregorio Armeno."
+      },
+      {
+        "icon": "music",
+        "title": "Zampognari Pipers",
+        "description": "In parts of southern Italy, traditional bagpipe players perform gentle seasonal melodies in village squares."
+      },
+      {
+        "icon": "gift",
+        "title": "La Befana on Epiphany",
+        "description": "Festivities extend to January 6, when the friendly folklore figure La Befana brings sweets to children."
+      }
+    ],
+    "festiveFoods": [
+      {
+        "name": "Panettone & Pandoro",
+        "description": "Tall, airy Milanese panettone studded with candied fruit, and golden star-shaped pandoro dusted with vanilla sugar.",
+        "context": "Exchanged as gifts and served alongside espresso or sweet wine.",
+        "image": "https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "name": "Regional Eve Feasts",
+        "description": "Southern tables often celebrate with seafood dishes, while northern families enjoy warm tortellini in brodo.",
+        "context": "Reflects Italy’s distinct regional culinary heritage.",
+        "image": "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=800&q=80"
+      }
+    ],
+    "culturalFact": "St. Francis of Assisi is credited with creating the very first living nativity scene in the Italian village of Greccio in 1223.",
+    "celebration3D": "gift"
+  },
+  {
+    "id": "brazil",
+    "countryCode": "BR",
+    "countryName": "Brazil",
+    "flag": "🇧🇷",
+    "region": "South America",
+    "coordinates": {
+      "lat": -14.235,
+      "lng": -51.9253
+    },
+    "greeting": {
+      "local": "Feliz Natal!",
+      "pronunciation": "feh-LEES nah-TOW",
+      "english": "Merry Christmas!"
+    },
+    "introduction": "Warm summer evenings, glittering illuminated trees, and joyful midnight dinners give Brazil’s Natal an unmistakable warmth and rhythm.",
+    "heroImage": {
+      "url": "/images/brazil1.jpg",
+      "alt": "Sparkling golden Christmas ornaments glowing at night",
+      "location": "Rio de Janeiro & Gramado",
+      "edition": "Christmas Edition"
+    },
+    "traditions": [
+      {
+        "icon": "sparkles",
+        "title": "Grand Light Displays",
+        "description": "Cities glow with dramatic holiday lights, from coastal promenades to mountain towns like Gramado."
+      },
+      {
+        "icon": "gift",
+        "title": "Amigo Secreto",
+        "description": "Families and workplaces love playing Secret Santa throughout December with lighthearted guessing games."
+      },
+      {
+        "icon": "music",
+        "title": "Midnight Ceia de Natal",
+        "description": "Celebrations peak late on December 24 with shared toasts, music, and gift exchanges as midnight strikes."
+      }
+    ],
+    "festiveFoods": [
+      {
+        "name": "Farofa & Tropical Fruits",
+        "description": "Toasted cassava flour tossed with savory aromatics, served alongside roasted turkey and fresh summer fruits.",
+        "context": "A vibrant centerpiece of Brazil’s Christmas Eve table.",
+        "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "name": "Rabanada",
+        "description": "Golden fried slices of brioche coated in warm cinnamon and sugar.",
+        "context": "A beloved holiday dessert served at nearly every family gathering.",
+        "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80"
+      }
+    ],
+    "culturalFact": "Rio de Janeiro has historically showcased one of the world’s largest floating Christmas trees right on the Rodrigo de Freitas Lagoon.",
+    "celebration3D": "sun"
+  },
+  {
+    "id": "ethiopia",
+    "countryCode": "ET",
+    "countryName": "Ethiopia",
+    "flag": "🇪🇹",
+    "region": "Africa",
+    "coordinates": {
+      "lat": 9.145,
+      "lng": 40.4897
+    },
+    "greeting": {
+      "local": "መልካም ገና! (Melkam Genna!)",
+      "pronunciation": "MEL-kahm GEH-nah",
+      "english": "Merry Christmas!"
+    },
+    "introduction": "Celebrated on January 7 with white woven shawls, pre-dawn candlelight, and ancient chanting, Ethiopian Genna is one of the world’s most moving winter traditions.",
+    "heroImage": {
+      "url": "/images/Ethiopia1.jpg",
+      "alt": "Warm celebratory candlelight and serene white attire",
+      "location": "Lalibela & Addis Ababa",
+      "edition": "Genna • January 7"
+    },
+    "traditions": [
+      {
+        "icon": "candle",
+        "title": "Pre-Dawn Services",
+        "description": "Worshippers dressed in traditional white shamma gather before sunrise for chanting, drums, and candlelight—most famously at Lalibela."
+      },
+      {
+        "icon": "compass",
+        "title": "The Game of Genna",
+        "description": "Young people gather in open fields to play a spirited traditional game similar to field hockey."
+      },
+      {
+        "icon": "music",
+        "title": "Breaking the Fast Together",
+        "description": "Following a 43-day Advent fast, families gather directly after morning worship for a joyful communal feast."
+      }
+    ],
+    "festiveFoods": [
+      {
+        "name": "Doro Wat & Injera",
+        "description": "Richly spiced chicken stew simmered with berbere and hard-boiled eggs, served over warm spongy injera flatbread.",
+        "context": "The centerpiece meal enjoyed after the morning church service.",
+        "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "name": "Tej (Honey Wine)",
+        "description": "A golden, aromatic Ethiopian honey wine poured for festive toasts.",
+        "context": "Shared among family and guests during special holidays.",
+        "image": "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=800&q=80"
+      }
+    ],
+    "culturalFact": "Ethiopia follows its own ancient 13-month calendar, which is why Ethiopian Christmas (Genna) falls on January 7 rather than December 25.",
+    "celebration3D": "candle",
+    "dateNote": "January 7"
+  },
+  {
+    "id": "sweden",
+    "countryCode": "SE",
+    "countryName": "Sweden",
+    "flag": "🇸🇪",
+    "region": "Europe",
+    "coordinates": {
+      "lat": 60.1282,
+      "lng": 18.6435
+    },
+    "greeting": {
+      "local": "God Jul!",
+      "pronunciation": "Good YOOL",
+      "english": "Merry Christmas!"
+    },
+    "introduction": "Against long northern winter nights, Sweden glows warmly from within—paper stars and seven-branched candelabras shining softly from nearly every window.",
+    "heroImage": {
+      "url": "/images/sweden2.png",
+      "alt": "Warm glowing Swedish Christmas window candles and winter snow",
+      "location": "Stockholm & Gävle",
+      "edition": "Christmas Edition"
+    },
+    "traditions": [
+      {
+        "icon": "candle",
+        "title": "St. Lucia Processions",
+        "description": "On December 13, candlelit morning choirs in white robes bring light and song to schools, churches, and town halls."
+      },
+      {
+        "icon": "star",
+        "title": "Glowing Window Stars",
+        "description": "Hanging paper Adventsstjärna stars and wooden candelabras brightens quiet snowy streets throughout December."
+      },
+      {
+        "icon": "sparkles",
+        "title": "Cozy Julafton Eve",
+        "description": "Families gather on December 24 for a long julbord buffet, warm conversation, and evening gift exchanges."
+      }
+    ],
+    "festiveFoods": [
+      {
+        "name": "Lussekatter",
+        "description": "Soft, golden S-shaped buns scented with saffron and studded with dark raisins.",
+        "context": "Baked especially for St. Lucia’s Day on December 13.",
+        "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "name": "Julbord & Glögg",
+        "description": "Traditional buffet of meatballs, pickled herring, and potato gratin paired with warm spiced glögg.",
+        "context": "A cherished gathering meal across Swedish homes.",
+        "image": "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=800&q=80"
+      }
+    ],
+    "culturalFact": "Since 1966, the Swedish city of Gävle has constructed a giant straw Yule Goat each December as an iconic winter landmark.",
+    "celebration3D": "candle"
+  },
+  {
+    "id": "usa",
+    "countryCode": "US",
+    "countryName": "United States",
+    "flag": "🇺🇸",
+    "region": "North America",
+    "coordinates": {
+      "lat": 39.8283,
+      "lng": -98.5795
+    },
+    "greeting": {
+      "local": "Merry Christmas!",
+      "english": "Merry Christmas!"
+    },
+    "introduction": "Blending customs brought from every continent, Christmas in the United States pairs iconic city tree lightings with warm, personal neighborhood traditions.",
+    "heroImage": {
+      "url": "/images/us2.jpg",
+      "alt": "Festive wrapped gifts and glowing evergreen Christmas tree",
+      "location": "New York & Across America",
+      "edition": "Christmas Edition"
+    },
+    "traditions": [
+      {
+        "icon": "tree",
+        "title": "Iconic Tree Lightings",
+        "description": "From Rockefeller Center in New York to small town squares, public tree lightings mark the joyous start of the season."
+      },
+      {
+        "icon": "lantern",
+        "title": "Southwestern Luminarias",
+        "description": "In New Mexico and the Southwest, glowing paper lanterns line adobe walls and quiet evening pathways."
+      },
+      {
+        "icon": "gift",
+        "title": "Stockings & Christmas Morning",
+        "description": "Children leave milk and cookies out on Christmas Eve and wake up to filled stockings by the tree."
+      }
+    ],
+    "festiveFoods": [
+      {
+        "name": "Sugar Cookies & Gingerbread",
+        "description": "Hand-decorated spiced cookies and miniature gingerbread houses built together at the kitchen table.",
+        "context": "A playful family baking tradition throughout December.",
+        "image": "https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "name": "Holiday Roast & Eggnog",
+        "description": "Roast turkey or glazed ham with seasonal sides, paired with creamy nutmeg-dusted eggnog.",
+        "context": "Blends regional flavors from across the country.",
+        "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
+      }
+    ],
+    "culturalFact": "Alabama was the first U.S. state to recognize Christmas as an official holiday in 1836—more than three decades before it became a federal holiday in 1870.",
+    "celebration3D": "tree"
+  }
+]
