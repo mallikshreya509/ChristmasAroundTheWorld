@@ -8,7 +8,6 @@ From unique Christmas traditions and colourful celebrations to delicious festive
 
 Because Christmas isn't celebrated the same way everywhere — and that's what makes it magical! ✨
 
----
 
 ##  Explore Christmas Around the World
 
@@ -25,7 +24,6 @@ Travel across countries and discover the beautiful diversity of Christmas celebr
 - ❄️ **Festive Experience:** Enjoy a Christmas-inspired atmosphere with snowfall, animations, and interactive visual elements.
 - 🎵 **Christmas Ambience:** Enjoy festive background music with an option to mute or unmute.
 
----
 
 ## 🎨 Built for Curious Little Explorers
 
@@ -109,7 +107,7 @@ npm run preview
 
 ---
 
-## 🎯 Project Objective
+##  Project Objective
 
 This project was created with a simple idea:
 
@@ -133,9 +131,5 @@ Let's take a little trip around the world and discover the magic of Christmas!
 
 **Merry Christmas & Happy Exploring! 🎄🌍✨**
 
----
 
-
-
-[GitHub Profile](https://github.com/mallikshreya509)
 
