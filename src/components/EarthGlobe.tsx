@@ -2,10 +2,13 @@ import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { CountryTradition } from '../types/christmas';
+import { Flag, flagSrc } from './Flag';
+import { PHOTOS, photoUrl } from '../data/story';
 import {
   latLngToVector3,
   createGlowSpriteTexture,
   createFallbackEarthTexture,
+  createCloudTexture,
 } from '../utils/geo';
 
 interface EarthGlobeProps {
@@ -341,8 +344,50 @@ function buildSantaSleighGroup(): THREE.Group {
     sleighGroup.add(rein);
   }
 
-  sleighGroup.scale.setScalar(1.25);
+  sleighGroup.scale.setScalar(1.6);
   return sleighGroup;
+}
+
+/** Draws a shiny ornament with a gold cap and the country's flag inside. */
+function makeBaubleTexture(country: CountryTradition): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 128;
+  const ctx = canvas.getContext('2d')!;
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+
+  const draw = (flag?: HTMLImageElement) => {
+    ctx.clearRect(0, 0, 128, 128);
+    ctx.fillStyle = '#f0b429';
+    ctx.fillRect(52, 6, 24, 18);
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(64, 72, 50, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.fillStyle = '#c0262f';
+    ctx.fillRect(14, 22, 100, 100);
+    if (flag) ctx.drawImage(flag, -3, 22, 134, 100);
+    ctx.restore();
+    ctx.lineWidth = 7;
+    ctx.strokeStyle = '#fff6e3';
+    ctx.beginPath();
+    ctx.arc(64, 72, 50, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.55)';
+    ctx.beginPath();
+    ctx.ellipse(45, 50, 14, 9, -0.7, 0, Math.PI * 2);
+    ctx.fill();
+    texture.needsUpdate = true;
+  };
+
+  draw();
+  const src = flagSrc(country);
+  if (src) {
+    const image = new Image();
+    image.onload = () => draw(image);
+    image.src = src;
+  }
+  return texture;
 }
 
 export const EarthGlobe: React.FC<EarthGlobeProps> = ({
@@ -351,6 +396,7 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
   onSelectCountry,
   resetTrigger,
 }) => {
+  const [hoHo, setHoHo] = useState(0);
   const mountRef = useRef<HTMLDivElement>(null);
   const [hoveredCountry, setHoveredCountry] = useState<{
     country: CountryTradition;
@@ -468,7 +514,7 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
 
     // Load high-resolution real Earth textures from unpkg three-globe
     textureLoader.load(
-      'https://unpkg.com/three-globe@2.31.1/example/img/earth-blue-marble.jpg',
+      '/textures/earth-blue-marble.jpg',
       (tex) => {
         tex.colorSpace = THREE.SRGBColorSpace;
         earthMaterial.map = tex;
@@ -482,7 +528,7 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
     );
 
     textureLoader.load(
-      'https://unpkg.com/three-globe@2.31.1/example/img/earth-topology.png',
+      '/textures/earth-topology.png',
       (tex) => {
         earthMaterial.bumpMap = tex;
         earthMaterial.needsUpdate = true;
@@ -502,14 +548,9 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
     );
     earthGroup.add(cloudsMesh);
 
-    textureLoader.load(
-      'https://unpkg.com/three-globe@2.31.1/example/img/earth-clouds.png',
-      (tex) => {
-        cloudMat.map = tex;
-        cloudMat.alphaMap = tex;
-        cloudMat.needsUpdate = true;
-      }
-    );
+    const cloudTexture = createCloudTexture();
+    cloudMat.map = cloudTexture;
+    cloudMat.opacity = 0.5;
 
     // Atmospheric Fresnel Glow
     const atmosphereMat = new THREE.ShaderMaterial({
@@ -583,6 +624,7 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
     scene.add(snowParticles);
 
     // Interactive Country Pins
+    const glowTexture = createGlowSpriteTexture();
     const hitTargets: THREE.Mesh[] = [];
     const pinMap = new Map<string, THREE.Group>();
 
@@ -623,76 +665,27 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
       stem.name = 'pinStem';
       pinGroup.add(stem);
 
-      // Glowing 3D celebration emblem floating above the pin
-      const emblem = new THREE.Group();
-      emblem.position.y = 0.115;
-      emblem.name = 'pinHead';
+      // A bauble carrying the country's flag
+      const bauble = new THREE.Sprite(
+        new THREE.SpriteMaterial({ map: makeBaubleTexture(country), transparent: true, depthWrite: false })
+      );
+      bauble.position.y = 0.15;
+      bauble.name = 'pinHead';
+      pinGroup.add(bauble);
 
-      const kind = country.celebration3D ?? 'star';
-      const goldEmblemMat = new THREE.MeshStandardMaterial({
-        color: 0xf5c76b,
-        emissive: 0x5c3e08,
-        emissiveIntensity: 0.65,
-        metalness: 0.6,
-        roughness: 0.3,
-      });
-
-      if (kind === 'tree') {
-        const tier1 = new THREE.Mesh(
-          new THREE.ConeGeometry(0.038, 0.055, 7),
-          new THREE.MeshStandardMaterial({ color: 0x1f6e43, emissive: 0x0b2a19, emissiveIntensity: 0.5 })
-        );
-        tier1.position.y = 0.01;
-        const tier2 = new THREE.Mesh(
-          new THREE.ConeGeometry(0.028, 0.045, 7),
-          new THREE.MeshStandardMaterial({ color: 0x268752, emissive: 0x0b2a19, emissiveIntensity: 0.5 })
-        );
-        tier2.position.y = 0.038;
-        const topper = new THREE.Mesh(new THREE.OctahedronGeometry(0.011), goldEmblemMat);
-        topper.position.y = 0.068;
-        emblem.add(tier1, tier2, topper);
-      } else if (kind === 'lantern') {
-        const body = new THREE.Mesh(
-          new THREE.SphereGeometry(0.03, 12, 10),
-          new THREE.MeshStandardMaterial({ color: 0xd13232, emissive: 0x7f1212, emissiveIntensity: 0.85 })
-        );
-        body.scale.set(0.9, 1.2, 0.9);
-        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.01, 10), goldEmblemMat);
-        cap.position.y = 0.035;
-        emblem.add(body, cap);
-      } else if (kind === 'gift') {
-        const box = new THREE.Mesh(
-          new THREE.BoxGeometry(0.046, 0.042, 0.046),
-          new THREE.MeshStandardMaterial({ color: 0xb83232, emissive: 0x450d0d, emissiveIntensity: 0.5 })
-        );
-        const ribbon = new THREE.Mesh(new THREE.BoxGeometry(0.049, 0.045, 0.012), goldEmblemMat);
-        emblem.add(box, ribbon);
-      } else if (kind === 'candle') {
-        const wax = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.014, 0.016, 0.055, 10),
-          new THREE.MeshStandardMaterial({ color: 0xf8f6f0, emissive: 0x554422, emissiveIntensity: 0.3 })
-        );
-        const flame = new THREE.Mesh(
-          new THREE.ConeGeometry(0.011, 0.028, 8),
-          new THREE.MeshBasicMaterial({ color: 0xffd166 })
-        );
-        flame.position.y = 0.042;
-        emblem.add(wax, flame);
-      } else if (kind === 'snowflake' || kind === 'aurora') {
-        const crystal = new THREE.Mesh(
-          new THREE.OctahedronGeometry(0.032, 0),
-          new THREE.MeshStandardMaterial({
-            color: kind === 'aurora' ? 0x6ee7b7 : 0xbae6fd,
-            emissive: kind === 'aurora' ? 0x0f766e : 0x1e40af,
-            emissiveIntensity: 0.85,
-          })
-        );
-        emblem.add(crystal);
-      } else {
-        const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.032, 0), goldEmblemMat);
-        emblem.add(star);
-      }
-      pinGroup.add(emblem);
+      const glow = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: glowTexture,
+          transparent: true,
+          opacity: 0.85,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+        })
+      );
+      glow.position.y = 0.14;
+      glow.visible = false;
+      glow.name = 'pinGlow';
+      pinGroup.add(glow);
 
       // Generous invisible hit sphere for easy clicking on desktop & mobile
       const hitGeo = new THREE.SphereGeometry(0.11, 10, 10);
@@ -708,9 +701,55 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
     });
     pinMeshesRef.current = pinMap;
 
+    const getSantaPos = (t: number) => {
+      const orbitRadius = EARTH_RADIUS + 0.56;
+      const inclination = 0.42;
+      const x = Math.cos(t) * orbitRadius;
+      const z = Math.sin(t) * orbitRadius;
+      const y = Math.sin(t * 1.0 + 0.4) * Math.sin(inclination) * orbitRadius * 0.65;
+      return new THREE.Vector3(x, y, z);
+    };
+
     // Santa Claus & Sleigh on Orbital Path
     const santaGroup = buildSantaSleighGroup();
     scene.add(santaGroup);
+
+    // Dotted golden path that Santa follows
+    const orbitPoints = Array.from({ length: 241 }, (_, i) => getSantaPos((i / 240) * Math.PI * 2));
+    const orbit = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints(orbitPoints),
+      new THREE.LineDashedMaterial({
+        color: 0xffd166,
+        dashSize: 0.05,
+        gapSize: 0.07,
+        transparent: true,
+        opacity: 0.45,
+      })
+    );
+    orbit.computeLineDistances();
+    scene.add(orbit);
+
+    // Tiny stars that burst from a newly selected country
+    const BURST = 36;
+    const burstPositions = new Float32Array(BURST * 3);
+    const burstDirections = Array.from({ length: BURST }, () =>
+      new THREE.Vector3().randomDirection().multiplyScalar(0.2 + Math.random() * 0.35)
+    );
+    const burstGeo = new THREE.BufferGeometry();
+    burstGeo.setAttribute('position', new THREE.BufferAttribute(burstPositions, 3));
+    const burstMat = new THREE.PointsMaterial({
+      size: 0.13,
+      map: glowTexture,
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+    const burst = new THREE.Points(burstGeo, burstMat);
+    burst.frustumCulled = false;
+    scene.add(burst);
+    let burstId: string | undefined;
+    let burstStart = 0;
 
     // Santa Stardust Sparkle Trail
     const trailLength = 52;
@@ -734,6 +773,10 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
     const pointer = new THREE.Vector2();
     let pointerDownPos = { x: 0, y: 0 };
 
+    let hoveredId: string | undefined;
+    let trickStart = -10;
+    const hitsSanta = () => raycaster.intersectObject(santaGroup, true).length > 0;
+
     const updatePointer = (clientX: number, clientY: number) => {
       const rect = renderer.domElement.getBoundingClientRect();
       pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
@@ -748,6 +791,7 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
       if (hits.length > 0) {
         const hitCountry = hits[0].object.userData.country as CountryTradition;
         renderer.domElement.style.cursor = 'pointer';
+        hoveredId = hitCountry.id;
         const rect = renderer.domElement.getBoundingClientRect();
         setHoveredCountry({
           country: hitCountry,
@@ -755,7 +799,8 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
           y: e.clientY - rect.top,
         });
       } else {
-        renderer.domElement.style.cursor = 'grab';
+        hoveredId = undefined;
+        renderer.domElement.style.cursor = hitsSanta() ? 'pointer' : 'grab';
         setHoveredCountry(null);
       }
     };
@@ -774,6 +819,9 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
       if (hits.length > 0) {
         const hitCountry = hits[0].object.userData.country as CountryTradition;
         onSelectRef.current(hitCountry);
+      } else if (hitsSanta()) {
+        trickStart = clock.getElapsedTime();
+        setHoHo((n) => n + 1);
       }
     };
 
@@ -796,17 +844,32 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
     const clock = new THREE.Clock();
     let frameId = 0;
 
-    const getSantaPos = (t: number) => {
-      const orbitRadius = EARTH_RADIUS + 0.56;
-      const inclination = 0.42;
-      const x = Math.cos(t) * orbitRadius;
-      const z = Math.sin(t) * orbitRadius;
-      const y = Math.sin(t * 1.0 + 0.4) * Math.sin(inclination) * orbitRadius * 0.65;
-      return new THREE.Vector3(x, y, z);
+    let onScreen = true;
+    const visibility = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+    });
+    visibility.observe(container);
+
+    let shiftX = 0;
+    let shiftY = 0;
+    const frameGlobe = () => {
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      const wide = w >= 900;
+      // positive view offset moves the picture left / up
+      const panel = Math.min(760, window.innerWidth * 0.64);
+      const targetX = wide ? (selectedRef.current ? panel / 2 : -w * 0.17) : 0;
+      const targetY = wide ? (selectedRef.current ? 0 : -h * 0.04) : -h * 0.22;
+      shiftX += (targetX - shiftX) * 0.07;
+      shiftY += (targetY - shiftY) * 0.07;
+      camera.zoom = wide ? (selectedRef.current ? 0.8 : 0.94) : 0.66;
+      camera.setViewOffset(w, h, shiftX, shiftY, w, h);
     };
 
     const animate = () => {
       frameId = requestAnimationFrame(animate);
+      if (!onScreen) return;
+      frameGlobe();
       const elapsed = clock.getElapsedTime();
 
       // Rotate clouds slowly
@@ -823,13 +886,23 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
       snowGeo.attributes.position.needsUpdate = true;
 
       // Animate Santa & sleigh along curved orbital path
-      const santaAngle = elapsed * 0.28;
+      // Santa speeds up and slows down as he goes
+      const santaAngle = elapsed * 0.24 + Math.sin(elapsed * 0.6) * 0.14;
       const currentPos = getSantaPos(santaAngle);
       const nextPos = getSantaPos(santaAngle + 0.02);
       santaGroup.position.copy(currentPos);
       santaGroup.lookAt(nextPos);
       // Slight gentle bobbing
       santaGroup.position.y += Math.sin(elapsed * 2.5) * 0.025;
+      santaGroup.rotateZ(Math.sin(elapsed * 1.3) * 0.12);
+      // tap him for a loop-the-loop
+      const trick = (elapsed - trickStart) / 1.4;
+      if (trick >= 0 && trick < 1) {
+        santaGroup.rotateZ((1 - Math.pow(1 - trick, 3)) * Math.PI * 2);
+        santaGroup.scale.setScalar(1 + Math.sin(trick * Math.PI) * 0.5);
+      } else {
+        santaGroup.scale.setScalar(1);
+      }
 
       // Update Santa sparkle trail
       const tPos = trailGeo.attributes.position.array as Float32Array;
@@ -844,6 +917,22 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
 
       // Animate pins — pulse selected pin
       const activeId = selectedRef.current?.id;
+      if (activeId !== burstId) {
+        burstId = activeId;
+        burstStart = elapsed;
+      }
+      const age = elapsed - burstStart;
+      const origin = activeId ? pinMeshesRef.current.get(activeId)?.position : undefined;
+      burstMat.opacity = origin ? Math.max(0, 1 - age / 1.8) : 0;
+      if (origin && age < 1.8) {
+        const spread = 1 - Math.pow(1 - age / 1.8, 3);
+        burstDirections.forEach((d, i) => {
+          burstPositions[i * 3] = origin.x * 1.08 + d.x * spread;
+          burstPositions[i * 3 + 1] = origin.y * 1.08 + d.y * spread;
+          burstPositions[i * 3 + 2] = origin.z * 1.08 + d.z * spread;
+        });
+        burstGeo.attributes.position.needsUpdate = true;
+      }
       pinMeshesRef.current.forEach((group, id) => {
         const isSelected = id === activeId;
         const ring = group.getObjectByName('pinRing') as THREE.Mesh | undefined;
@@ -858,11 +947,16 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
           );
           (ring.material as THREE.MeshBasicMaterial).opacity = isSelected ? 0.95 : 0.72;
         }
+        const glow = group.getObjectByName('pinGlow');
+        glow?.scale.setScalar(
+          (isSelected ? 0.55 : 0.2) + Math.sin(elapsed * 2.4 + id.length) * 0.035
+        );
+        if (glow) glow.visible = isSelected;
         if (head) {
-          const hScale = isSelected ? 1.55 : 1.0;
-          head.scale.setScalar(hScale);
-          head.rotation.y = elapsed * (isSelected ? 2.2 : 0.85);
-          head.position.y = 0.115 + Math.sin(elapsed * 2.5 + id.length) * 0.012;
+          const size = isSelected ? 0.3 : id === hoveredId ? 0.26 : 0.16;
+          const eased = head.scale.x + (size - head.scale.x) * 0.18;
+          head.scale.set(eased, eased, 1);
+          head.position.y = 0.15 + Math.sin(elapsed * 2 + id.length) * 0.012;
         }
       });
 
@@ -886,6 +980,7 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
 
     return () => {
       cancelAnimationFrame(frameId);
+      visibility.disconnect();
       window.removeEventListener('resize', handleResize);
       controls.removeEventListener('start', cancelTween);
       renderer.domElement.removeEventListener('pointermove', handlePointerMove);
@@ -909,24 +1004,29 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
           <div className="text-center">
             <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-2 border-[#F5C76B]/30 border-t-[#F5C76B]" />
             <p className="text-xs tracking-[0.22em] text-[#F8F6F0]/70 uppercase">
-              Preparing the globe
+              Waking up the globe…
             </p>
           </div>
         </div>
       )}
 
-      {/* Elegant Hover Tooltip */}
       {hoveredCountry && (
         <div
-          className="pointer-events-none fixed z-30 -translate-x-1/2 -translate-y-full rounded-full border border-[#F5C76B]/35 bg-[#071426]/92 px-3.5 py-1.5 text-sm text-[#F8F6F0] shadow-xl backdrop-blur-sm transition-opacity duration-150"
-          style={{
-            left: hoveredCountry.x,
-            top: hoveredCountry.y - 16,
-          }}
+          className="hover-card"
+          style={{ left: hoveredCountry.x, top: hoveredCountry.y - 22 }}
         >
-          <span className="mr-2">{hoveredCountry.country.flag}</span>
-          <span className="font-serif text-base tracking-wide">{hoveredCountry.country.countryName}</span>
+          <img src={photoUrl(PHOTOS[hoveredCountry.country.id][0].id, true)} alt="" />
+          <span>
+            <Flag country={hoveredCountry.country} className="w-5" />
+            {hoveredCountry.country.countryName}
+          </span>
         </div>
+      )}
+
+      {hoHo > 0 && (
+        <p key={hoHo} className="hoho" role="status">
+          Ho ho ho! 🎁🎁🎁
+        </p>
       )}
     </div>
   );

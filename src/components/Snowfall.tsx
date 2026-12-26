@@ -24,7 +24,8 @@ export const Snowfall: React.FC = () => {
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
-    const flakeCount = Math.min(95, Math.floor((width * height) / 14000));
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const flakeCount = still ? 0 : Math.min(120, Math.floor((width * height) / 11000));
     const flakes: Snowflake[] = Array.from({ length: flakeCount }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
@@ -57,10 +58,16 @@ export const Snowfall: React.FC = () => {
         if (f.x > width + 6) f.x = -6;
         if (f.x < -6) f.x = width + 6;
 
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(248, 246, 240, ${f.opacity})`;
-        ctx.fill();
+        if (f.radius > 3.2) {
+          // the nearest few flakes are little crystals
+          ctx.font = `${f.radius * 4}px sans-serif`;
+          ctx.fillText('❄', f.x, f.y);
+        } else {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
 
       animationId = requestAnimationFrame(render);

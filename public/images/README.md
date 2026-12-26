@@ -9,3 +9,8 @@ Example folder layout:
 - `public/images/india-christmas.jpg` -> `"url": "/images/india-christmas.jpg"`
 
 Vite serves everything inside `public/` directly from `/`, so local photos load instantly with zero broken external links!
+
+## Storybook photos and captions
+The site loads resized copies from `public/images/web/` (`name.webp` and `name-sm.webp`).
+To add a photo, put both sizes there (about 1400px and 560px wide) and add a caption for it in `src/data/story.ts`.
+Food photos are listed in `FOOD_PHOTOS` in `src/components/CountryPanel.tsx`.

@@ -17,7 +17,7 @@
     "introduction": "In December, German town squares turn into lantern-lit villages scented with roasted almonds, spruce needles, and warm mulled spices—a quiet, timeless rhythm of Advent.",
     "heroImage": {
       "url": "/images/german1.jpg",
-      "alt": "Traditional German Christmas market illuminated at dusk with wooden stalls",
+      "alt": "Lit carousel and market stalls in front of timber-framed houses at night",
       "location": "Nuremberg & Dresden",
       "edition": "Christmas Edition"
     },
@@ -49,7 +49,7 @@
         "name": "Lebkuchen & Glühwein",
         "description": "Soft spiced gingerbread cookies paired with steaming mugs of mulled red wine infused with clove, cinnamon, and orange peel.",
         "context": "Served at nearly every regional market throughout Advent.",
-        "image": "/images/germanFood2.png"
+        "image": ""
       }
     ],
     "culturalFact": "Germany is closely linked to the rise of the modern Christmas tree tradition, with documented evergreen trees decorated inside homes appearing in the Alsace region in the 16th century.",
@@ -73,7 +73,7 @@
     "introduction": "Rather than a quiet religious holiday, Christmas in Japan shimmers as a joyful, romantic winter festival of glowing avenues, delicate strawberry cakes, and playful modern customs.",
     "heroImage": {
       "url": "/images/japan1.png",
-      "alt": "Glowing winter evening illuminations in Tokyo",
+      "alt": "Trees covered in blue lights along a Tokyo street with Tokyo Tower behind",
       "location": "Tokyo & Kobe",
       "edition": "Christmas Edition"
     },
@@ -129,7 +129,7 @@
     "introduction": "Across India, Christmas is expressed in a rich tapestry of regional colors—handmade paper stars glowing over verandas, candlelit midnight Masses, and warm neighborhood sharing.",
     "heroImage": {
       "url": "/images/india1.png",
-      "alt": "Warm glowing Christmas stars and church lights at night",
+      "alt": "Festive parade with dancers around a lit float carrying Santa",
       "location": "Goa, Kerala & Kolkata",
       "edition": "Christmas Edition"
     },
@@ -185,7 +185,7 @@
     "introduction": "Warm, musical, and deeply communal, Mexico’s Christmas unfolds over weeks of candlelit processions, glowing crimson poinsettias, and late-night family feasts.",
     "heroImage": {
       "url": "/images/mexico1.png",
-      "alt": "Colourful festive ornaments and warm holiday glow",
+      "alt": "Night street with a church, a tall tree and a poinsettia light decoration",
       "location": "Oaxaca & Mexico City",
       "edition": "Christmas Edition"
     },
@@ -198,12 +198,12 @@
       {
         "icon": "star",
         "title": "Seven-Pointed Piñatas",
-        "description": "Children break brightly decorated star piñatas filled with seasonal fruit, nuts, and sweets during community Posadas."
+        "description": "Children often break brightly decorated star piñatas filled with seasonal fruit, nuts, and sweets during community Posadas."
       },
       {
         "icon": "sparkles",
         "title": "Intricate Nacimientos",
-        "description": "Families craft elaborate nativity scenes that often stay on display until Día de los Reyes on January 6."
+        "description": "Families craft elaborate nativity scenes that often stay on display until January 6, or even February 2."
       }
     ],
     "festiveFoods": [
@@ -241,7 +241,7 @@
     "introduction": "Hushed snow-laden forests, the warm steam of a Christmas Eve sauna, and thousands of glowing candles define Finland’s deeply serene holiday season.",
     "heroImage": {
       "url": "/images/finland1.png",
-      "alt": "Snow-covered pine forest under crisp Nordic winter light",
+      "alt": "Light sculptures of reindeer and a white tree in a snowy park",
       "location": "Rovaniemi & Turku",
       "edition": "Christmas Edition"
     },
@@ -249,7 +249,7 @@
       {
         "icon": "candle",
         "title": "Christmas Eve Sauna",
-        "description": "Taking a peaceful afternoon sauna before dinner is a cherished way for Finnish families to unwind and welcome the holiday."
+        "description": "Taking a peaceful afternoon sauna before dinner is a cherished way for many Finnish families to unwind and welcome the holiday."
       },
       {
         "icon": "bell",
@@ -297,7 +297,7 @@
     "introduction": "Under long northern skies occasionally lit by auroras, Iceland turns December into a haven of storytelling, freshly printed books, and playful mountain folklore.",
     "heroImage": {
       "url": "/images/iceland1.png",
-      "alt": "Northern lights shimmering above a quiet snowy Icelandic landscape",
+      "alt": "House covered in lights beneath the aurora",
       "location": "Reykjavík & Akureyri",
       "edition": "Christmas Edition"
     },
@@ -305,7 +305,7 @@
       {
         "icon": "book",
         "title": "Jólabókaflóðið (Book Flood)",
-        "description": "Families exchange newly published books on Christmas Eve and spend the cozy night reading together with hot chocolate."
+        "description": "Many families exchange newly published books on Christmas Eve and spend the cozy night reading together with hot chocolate."
       },
       {
         "icon": "gift",
@@ -327,7 +327,7 @@
       },
       {
         "name": "Hangikjöt & Malt og Appelsín",
-        "description": "Savory smoked lamb paired with caramelized potatoes and a sweet blend of malt drink and orange soda.",
+        "description": "Savory smoked lamb served with potatoes in white sauce and a sweet blend of malt drink and orange soda.",
         "context": "A quintessential Icelandic holiday pairing.",
         "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
       }
@@ -352,7 +352,7 @@
     "introduction": "With golden summer light stretching late into the evening, Australia trades wool scarves for twilight park concerts, ocean breezes, and long tables of fresh seafood.",
     "heroImage": {
       "url": "/images/austrelia1.png",
-      "alt": "Sunny Australian coastal skyline in summer",
+      "alt": "Sand snowman wearing a Santa hat beside the sea",
       "location": "Sydney & Melbourne",
       "edition": "Christmas Edition"
     },
@@ -387,7 +387,7 @@
         "image": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80"
       }
     ],
-    "culturalFact": "Carols by Candlelight began in Melbourne in 1938 when a radio announcer saw an elderly woman listening to carols alone by candlelight and invited the city to sing together.",
+    "culturalFact": "Melbourne’s famous Carols by Candlelight began in 1938 when a radio announcer saw an elderly woman listening to carols alone by candlelight and invited the city to sing together.",
     "celebration3D": "sun"
   },
   {
@@ -407,7 +407,7 @@
     "introduction": "Historic high streets strung with golden light, candlelit choral services, paper crowns at dinner, and brisk Boxing Day walks define Britain’s cozy winter celebration.",
     "heroImage": {
       "url": "/images/uk3.jpg",
-      "alt": "Festive London street glowing with classic golden Christmas lights",
+      "alt": "Regent Street angel light display over a red London bus",
       "location": "London & Edinburgh",
       "edition": "Christmas Edition"
     },
@@ -463,7 +463,7 @@
     "introduction": "Nowhere does Christmas arrive earlier or glow more warmly than in the Philippines, where music and star-shaped parol lanterns illuminate streets from September onward.",
     "heroImage": {
       "url": "/images/philipines3.png",
-      "alt": "Glowing star lanterns illuminating a festive night",
+      "alt": "People looking at colourful lit lanterns at a stall",
       "location": "San Fernando & Manila",
       "edition": "Christmas Edition"
     },
@@ -519,7 +519,7 @@
     "introduction": "Artisanal nativity scenes, centuries-old recipes, and warm candlelit gatherings make Italy’s Christmas feel like stepping inside a living Renaissance painting.",
     "heroImage": {
       "url": "/images/italy3.png",
-      "alt": "Warm candlelight and celebratory Italian winter gathering",
+      "alt": "White-lit Christmas tree in front of the Colosseum",
       "location": "Naples, Milan & Rome",
       "edition": "Christmas Edition"
     },
@@ -575,7 +575,7 @@
     "introduction": "Warm summer evenings, glittering illuminated trees, and joyful midnight dinners give Brazil’s Natal an unmistakable warmth and rhythm.",
     "heroImage": {
       "url": "/images/brazil1.jpg",
-      "alt": "Sparkling golden Christmas ornaments glowing at night",
+      "alt": "Christmas tree and palm trees in front of a Gothic cathedral",
       "location": "Rio de Janeiro & Gramado",
       "edition": "Christmas Edition"
     },
@@ -588,7 +588,7 @@
       {
         "icon": "gift",
         "title": "Amigo Secreto",
-        "description": "Families and workplaces love playing Secret Santa throughout December with lighthearted guessing games."
+        "description": "Many families and workplaces love playing Secret Santa throughout December with lighthearted guessing games."
       },
       {
         "icon": "music",
@@ -631,7 +631,7 @@
     "introduction": "Celebrated on January 7 with white woven shawls, pre-dawn candlelight, and ancient chanting, Ethiopian Genna is one of the world’s most moving winter traditions.",
     "heroImage": {
       "url": "/images/Ethiopia1.jpg",
-      "alt": "Warm celebratory candlelight and serene white attire",
+      "alt": "Woman in white holding a lit torch among a crowd",
       "location": "Lalibela & Addis Ababa",
       "edition": "Genna • January 7"
     },
@@ -688,7 +688,7 @@
     "introduction": "Against long northern winter nights, Sweden glows warmly from within—paper stars and seven-branched candelabras shining softly from nearly every window.",
     "heroImage": {
       "url": "/images/sweden2.png",
-      "alt": "Warm glowing Swedish Christmas window candles and winter snow",
+      "alt": "Lucia with a candle crown in front of a choir",
       "location": "Stockholm & Gävle",
       "edition": "Christmas Edition"
     },
@@ -701,12 +701,12 @@
       {
         "icon": "star",
         "title": "Glowing Window Stars",
-        "description": "Hanging paper Adventsstjärna stars and wooden candelabras brightens quiet snowy streets throughout December."
+        "description": "Hanging paper Adventsstjärna stars and wooden candelabras brighten quiet snowy streets throughout December."
       },
       {
         "icon": "sparkles",
         "title": "Cozy Julafton Eve",
-        "description": "Families gather on December 24 for a long julbord buffet, warm conversation, and evening gift exchanges."
+        "description": "Many families gather on December 24 for a long julbord buffet, warm conversation, and evening gift exchanges."
       }
     ],
     "festiveFoods": [
@@ -743,7 +743,7 @@
     "introduction": "Blending customs brought from every continent, Christmas in the United States pairs iconic city tree lightings with warm, personal neighborhood traditions.",
     "heroImage": {
       "url": "/images/us2.jpg",
-      "alt": "Festive wrapped gifts and glowing evergreen Christmas tree",
+      "alt": "Huge lit Christmas tree among tall city buildings",
       "location": "New York & Across America",
       "edition": "Christmas Edition"
     },
@@ -761,7 +761,7 @@
       {
         "icon": "gift",
         "title": "Stockings & Christmas Morning",
-        "description": "Children leave milk and cookies out on Christmas Eve and wake up to filled stockings by the tree."
+        "description": "Many children leave milk and cookies out on Christmas Eve and wake up to filled stockings by the tree."
       }
     ],
     "festiveFoods": [
@@ -778,7 +778,7 @@
         "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
       }
     ],
-    "culturalFact": "Alabama was the first U.S. state to recognize Christmas as an official holiday in 1836—more than three decades before it became a federal holiday in 1870.",
+    "culturalFact": "Christmas became a United States federal holiday in 1870, and public tree lightings are now a much-loved way to start the season.",
     "celebration3D": "tree"
   }
 ]

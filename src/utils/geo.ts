@@ -87,3 +87,26 @@ export function createFallbackEarthTexture(): THREE.CanvasTexture {
   texture.colorSpace = THREE.SRGBColorSpace;
   return texture;
 }
+
+/** Soft, patchy clouds drawn on a canvas. */
+export function createCloudTexture(): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d')!;
+  for (let i = 0; i < 90; i++) {
+    const cx = Math.random() * canvas.width;
+    const cy = 60 + Math.random() * 392;
+    for (let j = 0; j < 12; j++) {
+      const x = cx + (Math.random() - 0.5) * 110;
+      const y = cy + (Math.random() - 0.5) * 28;
+      const r = 10 + Math.random() * 26;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, 'rgba(255,255,255,0.16)');
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(x - r, y - r, r * 2, r * 2);
+    }
+  }
+  return new THREE.CanvasTexture(canvas);
+}

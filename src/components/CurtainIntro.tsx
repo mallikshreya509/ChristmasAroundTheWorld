@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, Volume2, VolumeX } from 'lucide-react';
+import { LightString } from './Festive';
 
 interface CurtainIntroProps {
   onOpen: () => void;
@@ -90,6 +91,8 @@ export const CurtainIntro: React.FC<CurtainIntroProps> = ({
           <div className="absolute inset-y-0 left-1 w-0.5 bg-gradient-to-b from-[#F5C76B]/20 via-[#F5C76B]/70 to-[#F5C76B]/20" />
         </motion.div>
 
+        {!isOpening && <LightString className="pointer-events-none absolute inset-x-0 top-3" />}
+
         {/* Festive Gold Sparkles Shimmering on the Curtain */}
         {!isOpening && (
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -134,7 +137,7 @@ export const CurtainIntro: React.FC<CurtainIntroProps> = ({
             <span>A Magical Holiday Journey</span>
           </div>
 
-          <h1 className="max-w-3xl font-serif text-5xl font-medium tracking-tight text-[#F8F6F0] drop-shadow-[0_4px_24px_rgba(0,0,0,0.7)] sm:text-6xl lg:text-7xl">
+          <h1 className="max-w-3xl font-display text-5xl font-medium tracking-tight text-[#F8F6F0] drop-shadow-[0_4px_24px_rgba(0,0,0,0.7)] sm:text-6xl lg:text-7xl">
             Christmas Around the World
           </h1>
 

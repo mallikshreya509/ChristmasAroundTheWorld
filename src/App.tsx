@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Search,
@@ -6,28 +6,59 @@ import {
   RotateCcw,
   Globe,
   ArrowDown,
-  Sparkles,
   X,
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import { COUNTRIES, FEATURED_COUNTRY_IDS } from './data/countries';
+import { COUNTRIES } from './data/countries';
 import { CountryTradition } from './types/christmas';
-import { EarthGlobe } from './components/EarthGlobe';
-import { CountryPanel } from './components/CountryPanel';
+import { CountryPanel, Passport } from './components/CountryPanel';
+import { Flag } from './components/Flag';
+import { CurtainSwag } from './components/Festive';
+import { FactTree } from './components/FactTree';
+import { StampAlbum } from './components/Stamps';
+import { Flyover, HangingOrnaments, Presents, Village } from './components/Scenery';
 import { Snowfall } from './components/Snowfall';
 import { CurtainIntro } from './components/CurtainIntro';
 import { musicBox } from './utils/musicBox';
+
+const EarthGlobe = lazy(() =>
+  import('./components/EarthGlobe').then((m) => ({ default: m.EarthGlobe }))
+);
+
+const VISITED_KEY = 'christmas-passport';
+
+function loadVisited(): Set<string> {
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(VISITED_KEY) ?? '[]');
+    if (Array.isArray(saved)) {
+      return new Set(COUNTRIES.map((c) => c.id).filter((id) => saved.includes(id)));
+    }
+  } catch {
+    // storage unavailable: start a fresh passport
+  }
+  return new Set();
+}
 
 export default function App() {
   const [selectedCountry, setSelectedCountry] = useState<CountryTradition | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [resetTrigger, setResetTrigger] = useState(0);
-  const [showAllCountries, setShowAllCountries] = useState(false);
   const [isMusicPlaying, setIsMusicPlaying] = useState(true);
   const isMusicPlayingRef = useRef(true);
   const globeSectionRef = useRef<HTMLElement>(null);
+  const [visited, setVisited] = useState(loadVisited);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(VISITED_KEY, JSON.stringify([...visited]));
+    } catch {
+      // ignore
+    }
+  }, [visited]);
+
+  const closeCountry = useCallback(() => setSelectedCountry(null), []);
 
   useEffect(() => {
     isMusicPlayingRef.current = isMusicPlaying;
@@ -71,22 +102,18 @@ export default function App() {
     );
   }, [searchQuery]);
 
-  const displayedTraditions = useMemo(() => {
-    if (showAllCountries) return COUNTRIES;
-    return COUNTRIES.filter((c) => FEATURED_COUNTRY_IDS.includes(c.id));
-  }, [showAllCountries]);
-
   const handleSelectCountry = (country: CountryTradition) => {
     setSelectedCountry(country);
+    setVisited((v) => new Set(v).add(country.id));
     setIsSearchOpen(false);
     setSearchQuery('');
     globeSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   const handleSurpriseMe = () => {
-    const pool = selectedCountry
-      ? COUNTRIES.filter((c) => c.id !== selectedCountry.id)
-      : COUNTRIES;
+    const others = COUNTRIES.filter((c) => c.id !== selectedCountry?.id);
+    const fresh = others.filter((c) => !visited.has(c.id));
+    const pool = fresh.length ? fresh : others;
     const random = pool[Math.floor(Math.random() * pool.length)];
     handleSelectCountry(random);
   };
@@ -101,7 +128,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#16070B] text-[#F8F6F0]">
+    <div className="min-h-screen bg-page">
       {/* Magical Curtain Unwrap Opening */}
       <CurtainIntro
         onOpen={() => undefined}
@@ -116,323 +143,224 @@ export default function App() {
       {/* Gentle Full-Screen Snowfall */}
       <Snowfall />
 
-      {/* Minimal Fixed Top Navigation */}
-      <header className="fixed inset-x-0 top-0 z-30 border-b border-[#F8F6F0]/12 bg-[#1B0A0F]/80 backdrop-blur-md">
-        <div className="h-0.5 w-full bg-gradient-to-r from-[#8F1D21] via-[#F8F6F0]/80 to-[#8F1D21]" />
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 sm:px-8">
-          <button
-            onClick={handleResetView}
-            className="flex items-center gap-2.5 text-left transition-opacity hover:opacity-85"
-          >
-            <Globe className="h-4 w-4 text-[#F5C76B]" />
-            <span className="font-serif text-lg tracking-wide text-[#F8F6F0] sm:text-xl">
+      <header className="topbar">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-8">
+          <button onClick={handleResetView} className="flex items-center gap-2 text-left">
+            <Globe className="h-5 w-5 shrink-0 text-[var(--red)]" />
+            <span className="font-display text-base leading-tight font-bold sm:text-xl">
               Christmas Around the World
             </span>
           </button>
-
-          <nav className="hidden items-center gap-8 text-xs tracking-[0.18em] text-[#F8F6F0]/75 uppercase md:flex">
-            <button
-              onClick={() => scrollToSection('explore')}
-              className="transition-colors hover:text-[#F5C76B]"
-            >
-              Explore
-            </button>
-            <button
-              onClick={() => scrollToSection('traditions')}
-              className="transition-colors hover:text-[#F5C76B]"
-            >
-              Christmas Traditions
-            </button>
-            <button
-              onClick={() => scrollToSection('about')}
-              className="transition-colors hover:text-[#F5C76B]"
-            >
-              About
-            </button>
+          <nav className="hidden items-center gap-7 font-bold md:flex">
+            {[
+              ['explore', 'Globe'],
+              ['traditions', 'Countries'],
+              ['facts', 'Fun facts'],
+              ['about', 'About'],
+            ].map(([id, label]) => (
+              <button key={id} onClick={() => scrollToSection(id)} className="nav-link">
+                {label}
+              </button>
+            ))}
           </nav>
-
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <button
               onClick={handleToggleMusic}
-              className={`flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs transition-colors ${
-                isMusicPlaying
-                  ? 'border-[#F5C76B]/60 bg-[#B83232]/85 text-[#F8F6F0]'
-                  : 'border-[#F8F6F0]/20 bg-[#2A0E15]/60 text-[#F8F6F0]/85 hover:border-[#F8F6F0]/50'
-              }`}
+              className={`chip-btn ${isMusicPlaying ? 'is-on' : ''}`}
               aria-label={isMusicPlaying ? 'Mute Christmas music' : 'Play Christmas music'}
             >
-              {isMusicPlaying ? (
-                <Volume2 className="h-3.5 w-3.5 text-[#F5C76B]" />
-              ) : (
-                <VolumeX className="h-3.5 w-3.5" />
-              )}
-              <span className="hidden sm:inline">{isMusicPlaying ? 'Music On' : 'Music'}</span>
+              {isMusicPlaying ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+              <span className="hidden sm:inline">{isMusicPlaying ? 'Music on' : 'Music'}</span>
             </button>
-
-            <button
-              onClick={() => setIsSearchOpen(true)}
-              className="flex items-center gap-2 rounded-full border border-[#F8F6F0]/20 bg-[#2A0E15]/60 px-3.5 py-1.5 text-xs text-[#F8F6F0]/85 transition-colors hover:border-[#F5C76B]/60 hover:text-[#F5C76B]"
-              aria-label="Search countries"
-            >
-              <Search className="h-3.5 w-3.5" />
+            <button onClick={() => setIsSearchOpen(true)} className="chip-btn" aria-label="Search countries">
+              <Search className="h-4 w-4" />
               <span className="hidden sm:inline">Search</span>
             </button>
           </div>
         </div>
       </header>
 
-      {/* Main Interactive 3D Earth Section */}
-      <section
-        id="explore"
-        ref={globeSectionRef}
-        className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden pt-16"
-      >
-        {/* Subtle festive crimson-to-midnight radial backdrop */}
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(circle at 50% 45%, rgba(130, 26, 32, 0.42) 0%, rgba(27, 10, 15, 0.96) 65%)',
-          }}
-        />
-
-        {/* Interactive 3D Earth Canvas */}
+      {/* The globe */}
+      <section id="explore" ref={globeSectionRef} className="sky">
+        <span aria-hidden="true" className="sun" />
+        <HangingOrnaments />
         <div className="absolute inset-0 z-10">
-          <EarthGlobe
-            countries={COUNTRIES}
-            selectedCountry={selectedCountry}
-            onSelectCountry={handleSelectCountry}
-            resetTrigger={resetTrigger}
-          />
+          <Suspense fallback={null}>
+            <EarthGlobe
+              countries={COUNTRIES}
+              selectedCountry={selectedCountry}
+              onSelectCountry={handleSelectCountry}
+              resetTrigger={resetTrigger}
+            />
+          </Suspense>
         </div>
 
-        {/* Hero Typography Overlay (top-left editorial framing, never blocking globe center) */}
-        <div className="pointer-events-none relative z-20 mx-auto w-full max-w-7xl px-6 pt-8 sm:px-8 sm:pt-12">
+        <div className="pointer-events-none relative z-20 mx-auto w-full max-w-7xl px-5 pt-8 sm:px-8 md:pt-24">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-lg"
+            transition={{ duration: 0.8 }}
+            className="max-w-md"
           >
-            {/* Santa Status Indicator */}
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#F5C76B]/30 bg-[#071426]/65 px-3.5 py-1 text-[11px] tracking-[0.18em] text-[#F5C76B] uppercase backdrop-blur-sm">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#F5C76B]" />
-              <span>Santa is travelling the world!</span>
-            </div>
-
-            <h1 className="font-serif text-4xl leading-[1.08] font-medium tracking-tight text-[#F8F6F0] sm:text-5xl lg:text-[3.5rem]">
-              One World. A Thousand Christmas Traditions.
+            <h1 className="font-display text-[2rem] leading-[1.1] font-extrabold sm:text-5xl">
+              One world.
+              <br />A thousand Christmas traditions.
             </h1>
-
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#F8F6F0]/75 sm:text-base">
-              Join Santa on a journey around the globe and discover how the world celebrates
-              Christmas.
+            <p className="mt-4 max-w-sm text-base leading-relaxed sm:text-lg">
+              Climb aboard with Santa and find out how children around the world celebrate.
             </p>
-
-            <div className="pointer-events-auto mt-6 flex flex-wrap items-center gap-3">
-              <button
-                onClick={handleSurpriseMe}
-                className="inline-flex items-center gap-2 rounded-full bg-[#B83232] px-5 py-2.5 text-xs font-medium tracking-[0.14em] text-[#F8F6F0] uppercase shadow-lg transition-transform hover:scale-[1.02] hover:bg-[#d13b3b]"
-              >
-                <Sparkles className="h-3.5 w-3.5 text-[#F5C76B]" />
-                <span>Start Exploring</span>
+            <div className="pointer-events-auto mt-5 flex flex-wrap items-center gap-3">
+              <button onClick={handleSurpriseMe} className="btn btn-red">
+                <span className="gift-hover" aria-hidden="true">🎁</span>
+                Start exploring
               </button>
-              <button
-                onClick={() => scrollToSection('traditions')}
-                className="inline-flex items-center gap-2 rounded-full border border-[#F8F6F0]/30 bg-[#F8F6F0]/10 px-5 py-2.5 text-xs tracking-[0.14em] text-[#F8F6F0] uppercase backdrop-blur-sm transition-colors hover:border-[#F8F6F0] hover:bg-[#F8F6F0] hover:text-[#1B0A0F]"
-              >
-                <span>Browse Countries</span>
-                <ArrowDown className="h-3.5 w-3.5" />
+              <button onClick={() => scrollToSection('traditions')} className="btn btn-paper">
+                Browse countries
+                <ArrowDown className="h-4 w-4" />
               </button>
             </div>
+            <p className="font-hand mt-6 hidden max-w-[15rem] -rotate-2 text-2xl leading-tight text-[var(--green)] md:block">
+              Spin the Earth, tap a flag, or catch Santa!
+            </p>
           </motion.div>
         </div>
 
-        {/* Bottom Subtle Controls & Instruction */}
-        <div className="pointer-events-none relative z-20 mx-auto flex w-full max-w-7xl flex-col items-start justify-between gap-4 px-6 pb-8 sm:flex-row sm:items-end sm:px-8">
-          <p className="text-xs tracking-[0.16em] text-[#F8F6F0]/55 uppercase">
-            Select a country to discover its Christmas traditions.
-          </p>
-
-          <div className="pointer-events-auto flex flex-wrap items-center gap-2.5">
-            <button
-              onClick={handleSurpriseMe}
-              className="inline-flex items-center gap-2 rounded-full border border-[#F5C76B]/35 bg-[#071426]/75 px-4 py-2 text-xs text-[#F5C76B] backdrop-blur-sm transition-colors hover:bg-[#F5C76B] hover:text-[#071426]"
-            >
-              <Shuffle className="h-3.5 w-3.5" />
-              <span>Surprise Me</span>
+        <div className="pointer-events-none relative z-20 mt-auto">
+          <Village />
+          <div className="pointer-events-auto absolute right-4 bottom-4 flex gap-2 sm:right-8">
+            <button onClick={handleSurpriseMe} className="chip-btn">
+              <Shuffle className="h-4 w-4" />
+              Surprise me
             </button>
-            <button
-              onClick={handleResetView}
-              className="inline-flex items-center gap-2 rounded-full border border-[#F8F6F0]/18 bg-[#071426]/75 px-4 py-2 text-xs text-[#F8F6F0]/80 backdrop-blur-sm transition-colors hover:border-[#F8F6F0]/40 hover:text-[#F8F6F0]"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              <span>Reset View</span>
+            <button onClick={handleResetView} className="chip-btn">
+              <RotateCcw className="h-4 w-4" />
+              Reset view
             </button>
           </div>
         </div>
       </section>
 
-      {/* Editorial Featured Countries Section */}
-      <section
-        id="traditions"
-        className="relative z-20 border-t border-[#F8F6F0]/12 bg-[#16070B] py-24"
-      >
-        <div className="mx-auto max-w-7xl px-6 sm:px-8">
-          <div className="mb-14 flex flex-col justify-between gap-6 border-b border-[#F8F6F0]/10 pb-8 md:flex-row md:items-end">
-            <div>
-              <p className="mb-2 text-xs tracking-[0.24em] text-[#F5C76B] uppercase">
-                Around the Globe
-              </p>
-              <h2 className="font-serif text-4xl font-medium tracking-tight text-[#F8F6F0] sm:text-5xl">
-                Featured Christmas Traditions
+      {/* Stamp album */}
+      <section id="traditions" className="paper relative z-20 pt-12 pb-6">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-lg">
+              <h2 className="font-display text-3xl font-extrabold sm:text-4xl">
+                Where shall we fly next?
               </h2>
+              <p className="mt-2 text-lg">Pick a stamp. Every one you visit gets a postmark.</p>
             </div>
-            <p className="max-w-md text-sm leading-relaxed text-[#F8F6F0]/65">
-              From candlelit processions in Mexico to winter illuminations in Japan and summer
-              seafood feasts in Australia, explore how cultures welcome the season.
-            </p>
+            <div className="w-full max-w-sm">
+              <Passport visited={visited.size} total={COUNTRIES.length} />
+            </div>
           </div>
-
-          <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-            {displayedTraditions.map((country) => (
-              <article
-                key={country.id}
-                onClick={() => handleSelectCountry(country)}
-                className="group cursor-pointer"
-              >
-                <div className="mb-4 overflow-hidden border border-[#F8F6F0]/10 bg-[#102A43]/40">
-                  <img
-                    src={country.heroImage.url}
-                    alt={country.heroImage.alt}
-                    loading="lazy"
-                    className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                  />
-                </div>
-                <div className="mb-1.5 flex items-center justify-between">
-                  <h3 className="font-serif text-2xl text-[#F8F6F0] transition-colors group-hover:text-[#F5C76B]">
-                    <span className="mr-2">{country.flag}</span>
-                    {country.countryName}
-                  </h3>
-                  <span className="text-[11px] tracking-[0.18em] text-[#F8F6F0]/45 uppercase">
-                    {country.region}
-                  </span>
-                </div>
-                <p className="mb-2 font-serif text-base italic text-[#F5C76B]/90">
-                  {country.greeting.local}
-                </p>
-                <p className="text-sm leading-relaxed text-[#F8F6F0]/70">{country.introduction}</p>
-              </article>
-            ))}
-          </div>
-
-          <div className="mt-14 text-center">
-            <button
-              onClick={() => setShowAllCountries((prev) => !prev)}
-              className="rounded-full border border-[#F5C76B]/35 px-6 py-2.5 text-xs tracking-[0.18em] text-[#F5C76B] uppercase transition-colors hover:bg-[#F5C76B] hover:text-[#071426]"
-            >
-              {showAllCountries
-                ? 'Show Featured Countries'
-                : `Explore All ${COUNTRIES.length} Countries`}
-            </button>
-          </div>
+          <StampAlbum countries={COUNTRIES} visited={visited} onSelect={handleSelectCountry} />
         </div>
+        <Flyover />
       </section>
 
-      {/* About Section */}
-      <section
-        id="about"
-        className="relative z-20 border-t border-[#F8F6F0]/12 bg-[#230B11] py-20"
-      >
-        <div className="mx-auto max-w-3xl px-6 text-center sm:px-8">
-          <p className="mb-3 text-xs tracking-[0.24em] text-[#F5C76B] uppercase">About</p>
-          <h2 className="font-serif text-3xl font-medium text-[#F8F6F0] sm:text-4xl">
-            A Quiet Celebration of Shared Wonder
+      {/* Fact tree */}
+      <section id="facts" className="evergreen relative z-20 pb-20">
+        <CurtainSwag />
+        <div className="mx-auto max-w-5xl px-5 pt-10 pb-6">
+          <h2 className="font-display text-3xl font-extrabold text-[var(--cream)] sm:text-4xl">
+            Santa’s fact tree
           </h2>
-          <p className="mt-5 text-sm leading-relaxed text-[#F8F6F0]/70 sm:text-base">
+          <p className="mt-2 text-lg text-[var(--cream)]">Tap a bauble to open its surprise.</p>
+        </div>
+        <FactTree countries={COUNTRIES} />
+      </section>
+
+      {/* About, as a letter */}
+      <section id="about" className="redroom relative z-20 px-5 pt-20 pb-10">
+        <div className="letter">
+          <span className="seal" aria-hidden="true">★</span>
+          <p className="font-hand text-3xl text-[var(--red)]">Dear explorer,</p>
+          <h2 className="mt-3 font-display text-2xl font-extrabold sm:text-3xl">
+            A quiet celebration of shared wonder
+          </h2>
+          <p className="mt-4 text-lg leading-relaxed">
             Christmas Around the World is an interactive visual story created to honor the many
             different ways communities welcome December and the turn of the year. Traditions vary
             widely from region to region—some rooted in faith, others in winter folklore, food,
             music, and gathering with loved ones.
           </p>
-          <div className="mt-10 border-t border-[#F8F6F0]/10 pt-6 text-xs text-[#F8F6F0]/45">
-            Christmas Around the World • Interactive 3D Globe Experience
-          </div>
+          <p className="font-hand mt-6 text-3xl">Happy exploring!</p>
         </div>
+        <div className="mt-16">
+          <Presents />
+        </div>
+        <p className="mt-10 text-center text-[var(--cream)]">Tap a present before you go.</p>
       </section>
 
-      {/* Country Search Modal */}
+      {/* Search */}
       <AnimatePresence>
         {isSearchOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-start justify-center bg-[#071426]/80 px-4 pt-24 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-start justify-center bg-[#1b2a4a]/70 px-4 pt-24"
             onClick={() => setIsSearchOpen(false)}
           >
             <motion.div
-              initial={{ opacity: 0, y: -12, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -12, scale: 0.98 }}
-              transition={{ duration: 0.22 }}
+              initial={{ y: -16, rotate: -1.5 }}
+              animate={{ y: 0, rotate: 0 }}
+              exit={{ y: -16 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-lg overflow-hidden border border-[#F5C76B]/25 bg-[#071426] shadow-2xl"
+              className="airmail w-full max-w-lg"
             >
-              <div className="flex items-center gap-3 border-b border-[#F8F6F0]/10 px-5 py-4">
-                <Search className="h-4 w-4 text-[#F5C76B]" />
-                <input
-                  type="text"
-                  autoFocus
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search a country, region, or greeting..."
-                  className="w-full bg-transparent text-sm text-[#F8F6F0] placeholder-[#F8F6F0]/40 outline-none"
-                />
-                <button
-                  onClick={() => setIsSearchOpen(false)}
-                  className="text-[#F8F6F0]/50 hover:text-[#F8F6F0]"
-                  aria-label="Close search"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-              <div className="max-h-80 overflow-y-auto py-2">
-                {filteredCountries.length > 0 ? (
-                  filteredCountries.map((country) => (
-                    <button
-                      key={country.id}
-                      onClick={() => handleSelectCountry(country)}
-                      className="flex w-full items-center justify-between px-5 py-3 text-left transition-colors hover:bg-[#102A43]/70"
-                    >
-                      <div className="flex items-center gap-3">
-                        <span className="text-xl">{country.flag}</span>
-                        <div>
-                          <p className="font-serif text-lg text-[#F8F6F0]">{country.countryName}</p>
-                          <p className="text-xs text-[#F5C76B]/80">{country.greeting.local}</p>
-                        </div>
-                      </div>
-                      <span className="text-[11px] tracking-[0.16em] text-[#F8F6F0]/45 uppercase">
-                        {country.region}
-                      </span>
-                    </button>
-                  ))
-                ) : (
-                  <p className="px-5 py-8 text-center text-sm text-[#F8F6F0]/50">
-                    No matching countries found.
-                  </p>
-                )}
+              <div className="bg-[var(--cream)]">
+                <div className="flex items-center gap-3 border-b-2 border-dashed border-[#1b2a4a]/25 px-5 py-4">
+                  <Search className="h-5 w-5 text-[var(--red)]" />
+                  <input
+                    type="text"
+                    autoFocus
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search a country, region, or greeting..."
+                    className="w-full bg-transparent text-base outline-none placeholder:text-[#1b2a4a]/50"
+                  />
+                  <button onClick={() => setIsSearchOpen(false)} aria-label="Close search">
+                    <X className="h-5 w-5" />
+                  </button>
+                </div>
+                <div className="max-h-80 overflow-y-auto py-2">
+                  {filteredCountries.length > 0 ? (
+                    filteredCountries.map((country) => (
+                      <button
+                        key={country.id}
+                        onClick={() => handleSelectCountry(country)}
+                        className="flex w-full items-center justify-between gap-3 px-5 py-2.5 text-left hover:bg-[#bfe4f7]"
+                      >
+                        <span className="flex items-center gap-3">
+                          <Flag country={country} className="w-8" />
+                          <span>
+                            <span className="block font-display text-lg font-bold">{country.countryName}</span>
+                            <span className="block text-sm text-[var(--red)]">{country.greeting.local}</span>
+                          </span>
+                        </span>
+                        <span className="text-sm opacity-70">{country.region}</span>
+                      </button>
+                    ))
+                  ) : (
+                    <p className="px-5 py-8 text-center">
+                      No country found. Try a name like “Japan” or a region like “Europe”.
+                    </p>
+                  )}
+                </div>
               </div>
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Editorial Country Story Glass Panel */}
+      {/* Country story */}
       <CountryPanel
         country={selectedCountry}
         allCountries={COUNTRIES}
-        onClose={() => setSelectedCountry(null)}
+        visited={visited}
+        onClose={closeCountry}
         onSelectCountry={handleSelectCountry}
         onSelectAnother={handleSurpriseMe}
       />

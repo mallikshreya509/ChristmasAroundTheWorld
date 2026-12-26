@@ -1,12 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
   X,
   Sparkles,
-  UtensilsCrossed,
   Globe,
   Calendar,
   ChevronRight,
+  ChevronLeft,
   TreePine,
   Flame,
   Music,
@@ -16,18 +16,22 @@ import {
   BookOpen,
   Lamp,
   Bell,
-  MapPin,
   Volume2,
   VolumeX,
-  ChevronLeft,
   Play,
   Pause,
 } from 'lucide-react';
-import { CountryTradition, TraditionIconType } from '../types/christmas';
+import { CountryTradition, FestiveFoodItem, TraditionIconType } from '../types/christmas';
+import { FOOD_ART, FUN_FACTS, PHOTOS, Photo, photoUrl } from '../data/story';
+import { Flag } from './Flag';
+import { FunFacts } from './FunFacts';
+import { Reveal, Tilt, Twinkles } from './Festive';
+import { Stamp } from './Stamps';
 
 interface CountryPanelProps {
   country: CountryTradition | null;
   allCountries: CountryTradition[];
+  visited: Set<string>;
   onClose: () => void;
   onSelectCountry: (country: CountryTradition) => void;
   onSelectAnother: () => void;
@@ -46,82 +50,111 @@ const TRADITION_ICONS: Record<TraditionIconType, React.FC<{ className?: string }
   bell: Bell,
 };
 
-const COUNTRY_SCENES: Record<string, string[]> = {
-  germany: ['/images/german1.jpg', '/images/german2.png', '/images/german3.jpg'],
-  japan: ['/images/japan1.png', '/images/japan2.jpg', '/images/japan3.jpg', '/images/japan4.jpg', '/images/japan5.jpg'],
-  india: ['/images/india1.png', '/images/india2.png'],
-  mexico: ['/images/mexico1.png', '/images/mexico2.png', '/images/mexico3.jpg', '/images/mexico3.png'],
-  finland: ['/images/finland1.png', '/images/finland2.jpg'],
-  iceland: ['/images/iceland1.png', '/images/iceland2.png', '/images/iceland3.png'],
-  australia: ['/images/austrelia1.png', '/images/austrelia2.png', '/images/Austrelia3.png'],
-  uk: ['/images/uk1.png', '/images/uk2.png', '/images/uk3.jpg', '/images/uk4.jpg', '/images/uk5.jpg'],
-  philippines: ['/images/philipines1.jpg', '/images/philipines2.png', '/images/philipines3.png', '/images/philipines4.png', '/images/philipines5.jpg'],
-  italy: ['/images/italy1.jpg', '/images/italy2.png', '/images/italy3.png', '/images/italy4.png'],
-  brazil: ['/images/brazil1.jpg', '/images/brazil2.jpg', '/images/Brazil3.jpg', '/images/brazil4.png', '/images/brazil5.png'],
-  ethiopia: ['/images/Ethiopia1.jpg', '/images/ethiopia2.png', '/images/ethiopia3.jpg'],
-  sweden: ['/images/sweden1.png', '/images/sweden2.png', '/images/swden3.png'],
-  usa: ['/images/us1.jpg', '/images/us2.jpg', '/images/us3.jpg'],
+export const CountryPanel: React.FC<CountryPanelProps> = (props) => {
+  const { country, onClose } = props;
+  const reduced = useReducedMotion();
+
+  useEffect(() => {
+    if (!country) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [country, onClose]);
+
+  return (
+    <AnimatePresence>
+      {country && (
+        <React.Fragment key="story">
+          <motion.div
+            key="backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={onClose}
+            aria-hidden="true"
+            className="fixed inset-0 z-30 bg-[#040b16]/35"
+          />
+          <motion.aside
+            key="panel"
+            initial={reduced ? { opacity: 0 } : { opacity: 0, x: '60%', rotateY: -14 }}
+            animate={{ opacity: 1, x: 0, rotateY: 0 }}
+            exit={reduced ? { opacity: 0 } : { opacity: 0, x: '60%' }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            style={{ transformPerspective: 1600 }}
+            className="story-panel fixed inset-y-0 right-0 z-40 flex w-full flex-col md:w-[min(760px,64vw)]"
+            aria-label={`Christmas in ${country.countryName}`}
+          >
+            {/* key remounts the story so each country starts fresh */}
+            <Story key={country.id} {...props} country={country} />
+          </motion.aside>
+        </React.Fragment>
+      )}
+    </AnimatePresence>
+  );
 };
 
-const SCENE_CAPTIONS: Record<string, string[]> = {
-  germany: ['Wander through twinkling market stalls and taste warm holiday treats.', 'Light one Advent candle each Sunday as Christmas draws near.', 'Families reveal their decorated tree on Christmas Eve.'],
-  japan: ['Tokyo streets glow with winter illuminations.', 'Friends stroll beneath sparkling city lights.', 'The whole avenue becomes a bright winter wonderland.'],
-  india: ['Colorful lights and stars brighten neighborhood celebrations.', 'Families and friends gather beneath glowing festive decorations.'],
-  mexico: ['Join a candlelit Las Posadas neighborhood celebration.', 'Children take turns trying to break the piñata.', 'Music and lights fill the Christmas streets.', 'A nativity scene tells the Christmas story.'],
-  finland: ['Snowy streets glow through the long winter evening.', 'Families find warmth together in a forest cabin.'],
-  iceland: ['Look up for dancing northern lights above Iceland.', 'A tiny town glows beneath the winter sky.', 'Meet Iceland’s playful Yule Lads!'],
-  australia: ['Christmas can mean sand, sunshine, and a Santa hat.', 'Summer parades bring everyone out to celebrate.', 'Even Santa enjoys a sunny holiday visit.'],
-  uk: ['Pull a cracker and share a joke around the table.', 'Carols bring neighbors together in song.', 'London sparkles with Christmas lights.', 'Take a magical evening stroll beneath the lights.', 'A grand tree shines in a festive hall.'],
-  philippines: ['Handmade parol star lanterns shine bright.', 'Discover colorful lanterns made by local artists.', 'The lantern festival fills the night with color.', 'Follow a glowing street of giant parol stars.', 'Look close at the beautiful star shapes.'],
-  italy: ['Christmas lights glow along a quiet winter street.', 'Stroll through a festive Italian piazza.', 'A Christmas tree sparkles beside the Colosseum.', 'A giant tree lights up the town square.'],
-  brazil: ['Christmas lights shine beside a tropical church.', 'Fireworks sparkle over the summer celebration.', 'A giant floating tree lights up the water.', 'Wave to the parade as it passes by!', 'Families share gifts and celebrate together.'],
-  ethiopia: ['Families gather for Genna, celebrated on January 7.', 'Traditional games bring the community together.', 'Colorful clothes and joyful gatherings mark the day.'],
-  sweden: ['A snowy Swedish tree glows in the window.', 'Join a candlelit St. Lucia procession.', 'Songs and candlelight brighten the winter night.'],
-  usa: ['A neighborhood tree brings everyone together.', 'A giant city tree lights up the winter night.', 'Decorated trees sparkle across the country.'],
-};
+/** Gift-box loader shown until the country's first photo is ready. */
+function Unwrapping({ country }: { country: CountryTradition }) {
+  return (
+    <motion.div
+      key="loader"
+      exit={{ opacity: 0, scale: 1.15 }}
+      transition={{ duration: 0.3 }}
+      className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-4 bg-[var(--cream)]"
+      role="status"
+    >
+      <span className="gift-wiggle text-7xl" aria-hidden="true">
+        🎁
+      </span>
+      <Flag country={country} className="w-14" />
+      <p className="font-display text-xl text-[var(--red)]">Unwrapping {country.countryName}…</p>
+      <Twinkles count={14} />
+    </motion.div>
+  );
+}
 
-export const CountryPanel: React.FC<CountryPanelProps> = ({
+function Story({
   country,
   allCountries,
+  visited,
   onClose,
   onSelectCountry,
   onSelectAnother,
-}) => {
-  const [heroError, setHeroError] = useState(false);
+}: CountryPanelProps & { country: CountryTradition }) {
+  const [hero, ...scenes] = PHOTOS[country.id];
+  const [ready, setReady] = useState(false);
   const [isReading, setIsReading] = useState(false);
-  const [activeScene, setActiveScene] = useState(0);
-  const [isPlayingScenes, setIsPlayingScenes] = useState(false);
-  const prefersReducedMotion = useReducedMotion();
-  const sceneImages = country ? COUNTRY_SCENES[country.id] : undefined;
-  const sceneIndex = sceneImages ? activeScene % sceneImages.length : 0;
-  const sceneTraditionIndex = country ? sceneIndex % country.traditions.length : 0;
 
   useEffect(() => {
-    setHeroError(false);
-    setActiveScene(0);
-    setIsPlayingScenes(false);
-    setIsReading(false);
-    window.speechSynthesis?.cancel();
-  }, [country?.id]);
-
-  useEffect(() => () => window.speechSynthesis?.cancel(), []);
-
-  useEffect(() => {
-    if (!isPlayingScenes || !sceneImages || prefersReducedMotion) return;
-    const timer = window.setInterval(() => setActiveScene((index) => (index + 1) % sceneImages.length), 5200);
-    return () => window.clearInterval(timer);
-  }, [isPlayingScenes, sceneImages, prefersReducedMotion]);
+    let alive = true;
+    const img = new Image();
+    img.src = photoUrl(hero.id);
+    const minimum = new Promise((r) => window.setTimeout(r, 650));
+    // never trap a child behind the loader on a slow connection
+    const limit = new Promise((r) => window.setTimeout(r, 4000));
+    void Promise.all([Promise.race([img.decode().catch(() => undefined), limit]), minimum]).then(
+      () => alive && setReady(true)
+    );
+    return () => {
+      alive = false;
+      window.speechSynthesis?.cancel();
+    };
+  }, [hero.id]);
 
   const readStory = () => {
-    if (!country || !('speechSynthesis' in window)) return;
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
     if (isReading) {
-      window.speechSynthesis.cancel();
       setIsReading(false);
       return;
     }
     const story = new SpeechSynthesisUtterance(
       `Ho ho ho! ${country.countryName}! ${country.traditions
-        .map((tradition) => `${tradition.title}. ${tradition.description}`)
+        .map((t) => `${t.title}. ${t.description}`)
         .join(' ')} ${country.culturalFact}`
     );
     story.rate = 0.92;
@@ -132,293 +165,301 @@ export const CountryPanel: React.FC<CountryPanelProps> = ({
     window.speechSynthesis.speak(story);
   };
 
-  const otherCountries = country
-    ? allCountries.filter((c) => c.id !== country.id).slice(0, 6)
-    : [];
+  const others = allCountries
+    .filter((c) => c.id !== country.id)
+    .sort((a, b) => Number(visited.has(a.id)) - Number(visited.has(b.id)));
 
   return (
-    <AnimatePresence>
-      {country && (
-        <>
-          {/* Subtle dimming & blur backdrop keeping the 3D globe visible behind */}
-          <motion.div
-            key="panel-backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.35 }}
-            onClick={onClose}
-            aria-hidden="true"
-            className="fixed inset-0 z-30 bg-[#040B16]/45 backdrop-blur-[3px]"
-          />
+    <>
+      <div className="flex items-center justify-between gap-3 border-b border-[#1b2a4a]/15 px-5 py-3 sm:px-8">
+        <div className="flex items-center gap-3 text-sm font-semibold text-[var(--red)]">
+          <span>{country.region}</span>
+          {country.dateNote && (
+            <span className="chip">
+              <Calendar className="h-3.5 w-3.5" /> {country.dateNote}
+            </span>
+          )}
+        </div>
+        <button onClick={onClose} aria-label="Return to the globe" className="round-btn">
+          <X className="h-5 w-5" />
+        </button>
+      </div>
 
-          {/* Translucent Dark Glass Editorial Story Panel */}
-          <motion.aside
-            key="country-panel"
-            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: 56 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: 56 }}
-            transition={{
-              duration: prefersReducedMotion ? 0.15 : 0.48,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="fixed inset-y-0 right-0 z-40 flex w-full flex-col border-l border-[#F5C76B]/20 bg-[#071426]/88 shadow-[-24px_0_80px_rgba(0,0,0,0.65)] backdrop-blur-xl sm:w-[540px] lg:w-[660px]"
-            aria-label={`Christmas travel story for ${country.countryName}`}
-          >
-            {/* Subtle Champagne-Gold Top Hairline */}
-            <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#F5C76B]/60 to-transparent" />
+      <div className="relative min-h-0 flex-1">
+        <AnimatePresence>{!ready && <Unwrapping country={country} />}</AnimatePresence>
 
-            {/* Minimal Top Bar */}
-            <div className="flex items-center justify-between border-b border-[#F8F6F0]/10 px-6 py-4 sm:px-8">
-              <div className="flex items-center gap-2.5 text-[11px] tracking-[0.22em] text-[#F5C76B]/90 uppercase">
-                <span>{country.region}</span>
-                {country.dateNote && (
-                  <>
-                    <span className="text-[#F8F6F0]/25">•</span>
-                    <span className="inline-flex items-center gap-1 text-[#F8F6F0]/75">
-                      <Calendar className="h-3 w-3" />
-                      {country.dateNote}
+        <div className="h-full overflow-x-hidden overflow-y-auto px-5 py-6 sm:px-8">
+          <header className="mb-6">
+            <div className="flex items-center gap-4">
+              <Flag country={country} className="w-16 sm:w-20" />
+              <h2 className="font-display text-4xl font-extrabold">
+                {country.countryName}
+              </h2>
+            </div>
+            <p className="mt-3 font-display text-2xl text-[var(--red)]">
+              {country.greeting.local}
+              {country.greeting.pronunciation && (
+                <span className="ml-3 font-sans text-sm opacity-70">
+                  say “{country.greeting.pronunciation}”
+                </span>
+              )}
+            </p>
+            <p className="mt-3 text-base leading-relaxed ">{country.introduction}</p>
+            <button onClick={readStory} className="btn btn-paper mt-4">
+              {isReading ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+              {isReading ? 'Stop reading' : 'Hear Santa read'}
+            </button>
+          </header>
+
+          {ready && (
+            <motion.figure
+              initial={{ opacity: 0, scale: 0.92, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="mb-10"
+            >
+              <Tilt max={6}>
+                <div className="photo-frame relative">
+                  <Picture photo={hero} eager />
+                </div>
+              </Tilt>
+              <figcaption className="caption">{hero.caption}</figcaption>
+            </motion.figure>
+          )}
+
+          <Section title="Three Christmas traditions">
+            <ul className="space-y-7">
+              {country.traditions.map((t, i) => {
+                const Icon = TRADITION_ICONS[t.icon] ?? Sparkles;
+                return (
+                  <li key={t.title} className={`flex gap-4 ${i === 1 ? 'sm:pl-12' : ''}`}>
+                    <span className="medallion" data-tone={i}>
+                      <Icon className="h-6 w-6" />
                     </span>
-                  </>
-                )}
-              </div>
+                    <div className="max-w-md">
+                      <h4 className="font-display text-xl font-bold">{t.title}</h4>
+                      <p className="mt-1 text-base leading-relaxed">{t.description}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </Section>
 
-              <button
-                onClick={onClose}
-                aria-label="Return to 3D globe"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-[#F8F6F0]/15 text-[#F8F6F0]/75 transition-colors hover:border-[#F5C76B]/50 hover:text-[#F5C76B]"
-              >
-                <X className="h-4 w-4" />
-              </button>
+          <Section title="Peek inside Christmas">
+            <Gallery photos={scenes} />
+          </Section>
+
+          <Section title="Festive food">
+            <div className="divide-y-2 divide-dashed divide-[#1b2a4a]/20">
+              {country.festiveFoods.map((food) => (
+                <Food key={food.name} food={food} />
+              ))}
             </div>
+          </Section>
 
-            {/* Scrollable Story Content */}
-            <div className="flex-1 overflow-y-auto px-6 py-8 sm:px-9">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={country.id}
-                  initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
-                  transition={{ duration: prefersReducedMotion ? 0.12 : 0.36 }}
-                >
-                  {/* 1. Header: Flag, Refined Country Name & Introduction */}
-                  <header className="mb-7">
-                    <div className="mb-2 flex items-center gap-3.5">
-                      <span
-                        className="text-3xl leading-none"
-                        role="img"
-                        aria-label={`${country.countryName} flag`}
-                      >
-                        {country.flag}
-                      </span>
-                      <h2 className="font-serif text-4xl font-medium tracking-tight text-[#F8F6F0] sm:text-5xl">
-                        {country.countryName}
-                      </h2>
-                    </div>
-
-                    <p className="mb-4 font-serif text-xl italic text-[#F5C76B]/90">
-                      {country.greeting.local}
-                      {country.greeting.pronunciation && (
-                        <span className="ml-2.5 font-sans text-xs not-italic text-[#F8F6F0]/50">
-                          ({country.greeting.pronunciation})
-                        </span>
-                      )}
-                    </p>
-
-                    <p className="max-w-xl text-[15px] leading-relaxed text-[#F8F6F0]/80">
-                      {country.introduction}
-                    </p>
-                  </header>
-
-                  {/* Large Authentic Hero Photograph with Location & Edition Overlay */}
-                  <div className="relative mb-10 overflow-hidden rounded-sm border border-[#F8F6F0]/12 bg-[#0D213B]">
-                    {!heroError ? (
-                      <motion.img
-                        src={country.heroImage.url}
-                        alt={country.heroImage.alt}
-                        onError={() => setHeroError(true)}
-                        initial={prefersReducedMotion ? {} : { scale: 1.04 }}
-                        animate={{ scale: 1 }}
-                        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-                        className="aspect-[16/10] w-full object-cover"
-                      />
-                    ) : (
-                      <div className="flex aspect-[16/10] w-full flex-col items-center justify-center bg-[#102A43] p-6 text-center">
-                        <span className="mb-2 text-4xl">{country.flag}</span>
-                        <p className="font-serif text-xl text-[#F8F6F0]">
-                          Christmas in {country.countryName}
-                        </p>
-                      </div>
-                    )}
-
-                    {/* Subtle Image Overlay */}
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#071426]/90 via-[#071426]/40 to-transparent px-4 py-3.5">
-                      <div className="flex items-center justify-between gap-4 text-xs">
-                        <span className="inline-flex items-center gap-1.5 text-[#F8F6F0]/90">
-                          <MapPin className="h-3.5 w-3.5 text-[#F5C76B]" />
-                          {country.heroImage.location}
-                        </span>
-                        <span className="rounded-full border border-[#F5C76B]/35 bg-[#071426]/65 px-2.5 py-0.5 text-[10px] tracking-[0.18em] text-[#F5C76B] uppercase">
-                          {country.heroImage.edition}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* 2. Cinematic tradition scenes */}
-                  <section className="mb-11">
-                    <div className="mb-6 border-b border-[#F8F6F0]/10 pb-3">
-                      <p className="mb-1 text-[11px] tracking-[0.24em] text-[#F5C76B] uppercase">Santa’s little story</p>
-                      <h3 className="font-serif text-2xl font-medium text-[#F8F6F0] sm:text-3xl">Christmas, scene by scene</h3>
-                    </div>
-                    {sceneImages ? (
-                      <div className="overflow-hidden rounded-2xl border border-[#F5C76B]/20 bg-[#091321] shadow-[0_24px_65px_rgba(0,0,0,.42)]">
-                        <div className="group relative aspect-[16/10] overflow-hidden">
-                          <AnimatePresence mode="wait">
-                            <motion.img key={`${country.id}-${sceneIndex}`} src={sceneImages[sceneIndex]} alt={`${country.countryName}: ${SCENE_CAPTIONS[country.id]?.[sceneIndex] ?? country.traditions[sceneTraditionIndex].title}`} className="absolute inset-0 h-full w-full object-cover" initial={{ opacity: 0, scale: 1.12, x: 16 }} animate={{ opacity: 1, scale: [1.08, 1.01], x: [0, -8] }} exit={{ opacity: 0, scale: 1.04 }} transition={{ duration: prefersReducedMotion ? 0 : 5.1, ease: 'easeOut' }} />
-                          </AnimatePresence>
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#071426] via-[#071426]/10 to-transparent" />
-                          <button onClick={() => setIsPlayingScenes((playing) => !playing)} className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/35 px-3 py-2 text-xs text-white backdrop-blur-md" aria-label={isPlayingScenes ? 'Pause story scenes' : 'Play story scenes'}>
-                            {isPlayingScenes ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}{isPlayingScenes ? 'Pause' : 'Play story'}
-                          </button>
-                          <button onClick={() => setActiveScene((sceneIndex - 1 + sceneImages.length) % sceneImages.length)} aria-label="Previous scene" className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-white opacity-0 backdrop-blur transition group-hover:opacity-100"><ChevronLeft className="h-5 w-5" /></button>
-                          <button onClick={() => setActiveScene((sceneIndex + 1) % sceneImages.length)} aria-label="Next scene" className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-white opacity-0 backdrop-blur transition group-hover:opacity-100"><ChevronRight className="h-5 w-5" /></button>
-                          <motion.div key={`caption-${sceneIndex}`} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="absolute inset-x-0 bottom-0 px-5 pb-5 pt-12 sm:px-7 sm:pb-7">
-                            <p className="mb-1 text-[10px] tracking-[.22em] text-[#F5C76B] uppercase">Scene {sceneIndex + 1} of {sceneImages.length}</p>
-                            <h4 className="font-serif text-2xl text-white sm:text-3xl">{country.traditions[sceneTraditionIndex].title}</h4>
-                            <p className="mt-1 max-w-lg text-sm leading-relaxed text-white/85">{SCENE_CAPTIONS[country.id]?.[sceneIndex] ?? country.traditions[sceneTraditionIndex].description.split(/(?<=[.!?])\s+/).slice(0, 2).join(' ')}</p>
-                          </motion.div>
-                        </div>
-                        <div className="flex gap-2 overflow-x-auto px-3 py-3" aria-label="Choose a story scene">
-                          {sceneImages.map((image, index) => <button key={image} onClick={() => { setActiveScene(index); setIsPlayingScenes(false); }} aria-label={`Show scene ${index + 1}`} aria-pressed={sceneIndex === index} className={`relative h-12 w-16 shrink-0 overflow-hidden rounded-lg border-2 transition sm:h-14 sm:w-20 ${sceneIndex === index ? 'border-[#F5C76B]' : 'border-transparent opacity-60 hover:opacity-100'}`}><img src={image} alt="" className="h-full w-full object-cover" /></button>)}
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="rounded-2xl border border-[#F5C76B]/20 bg-[#102A43]/45 p-5">
-                        <div className="mb-4 flex gap-2">{country.traditions.map((tradition, index) => { const Icon = TRADITION_ICONS[tradition.icon] ?? Sparkles; return <button key={tradition.title} onClick={() => setActiveScene(index)} className={`flex h-9 w-9 items-center justify-center rounded-full border ${sceneTraditionIndex === index ? 'border-[#F5C76B] bg-[#B83232]/40 text-[#F5C76B]' : 'border-white/15 text-white/60'}`} aria-label={`Show ${tradition.title}`}><Icon className="h-4 w-4" /></button>; })}</div>
-                        <AnimatePresence mode="wait"><motion.div key={sceneTraditionIndex} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="relative overflow-hidden rounded-xl"><img src={country.heroImage.url} alt={country.heroImage.alt} className="aspect-[16/9] w-full object-cover" /><div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" /><div className="absolute inset-x-0 bottom-0 p-4"><h4 className="font-serif text-xl text-white">{country.traditions[sceneTraditionIndex].title}</h4><p className="mt-1 text-sm text-white/85">{country.traditions[sceneTraditionIndex].description.split(/(?<=[.!?])\s+/).slice(0, 2).join(' ')}</p></div></motion.div></AnimatePresence>
-                      </div>
-                    )}
-                  </section>
-
-                  {/* 3. Taste of Christmas */}
-                  <section className="mb-11">
-                    <div className="mb-6 border-b border-[#F8F6F0]/10 pb-3">
-                      <p className="mb-1 flex items-center gap-1.5 text-[11px] tracking-[0.24em] text-[#F5C76B] uppercase">
-                        <UtensilsCrossed className="h-3 w-3" />
-                        <span>Chapter II</span>
-                      </p>
-                      <h3 className="font-serif text-2xl font-medium text-[#F8F6F0] sm:text-3xl">
-                        Taste of Christmas
-                      </h3>
-                    </div>
-
-                    <div className="grid gap-6 sm:grid-cols-2">
-                      {country.festiveFoods.map((food) => (
-                        <article key={food.name} className="group flex flex-col">
-                          <div className="mb-3 overflow-hidden rounded-sm border border-[#F8F6F0]/10 bg-[#102A43]/40">
-                            <img
-                              src={food.image}
-                              alt={food.name}
-                              loading="lazy"
-                              className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                            />
-                          </div>
-                          <h4 className="font-serif text-xl text-[#F8F6F0]">{food.name}</h4>
-                          <p className="mt-1 text-xs leading-relaxed text-[#F8F6F0]/75">
-                            {food.description}
-                          </p>
-                          <p className="mt-2 text-[11px] italic text-[#F5C76B]/80">
-                            {food.context}
-                          </p>
-                        </article>
-                      ))}
-                    </div>
-                  </section>
-
-                  {/* 4. Santa's Did You Know? Storyteller Highlight */}
-                  <section className="mb-10 rounded-sm border border-[#F5C76B]/25 border-l-2 border-l-[#F5C76B] bg-[#102A43]/45 px-5 py-5">
-                    <div className="flex items-start gap-4">
-                      <motion.div
-                        animate={prefersReducedMotion ? undefined : { y: [0, -5, 0], rotate: [0, -4, 4, 0] }}
-                        transition={{ repeat: Infinity, duration: 2.8, ease: 'easeInOut' }}
-                        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#F5C76B]/45 bg-[#B83232]/85 text-2xl shadow-[0_4px_16px_rgba(184,50,50,0.4)]"
-                        aria-hidden="true"
-                      >🎅</motion.div>
-                      <div className="flex-1">
-                        <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
-                          <div className="flex items-center gap-2 text-[11px] tracking-[0.22em] text-[#F5C76B] uppercase">
-                            <Sparkles className="h-3.5 w-3.5" />
-                            <span>Santa’s story • Did you know?</span>
-                          </div>
-                          <button onClick={readStory} className="inline-flex items-center gap-1.5 rounded-full border border-[#F5C76B]/30 px-2.5 py-1 text-[10px] tracking-wide text-[#F8F6F0]/80 transition hover:border-[#F5C76B]/70 hover:text-[#F5C76B]" aria-label={isReading ? 'Stop Santa reading' : 'Hear Santa read this story'}>
-                            {isReading ? <VolumeX className="h-3 w-3" /> : <Volume2 className="h-3 w-3" />}
-                            {isReading ? 'Stop' : 'Hear Santa'}
-                          </button>
-                        </div>
-                        <p className="font-serif text-lg leading-snug text-[#F8F6F0]/95">&ldquo;{country.culturalFact}&rdquo;</p>
-                      </div>
-                    </div>
-                  </section>
-
-                  {/* 5. Explore More Countries Carousel */}
-                  <section className="mb-4">
-                    <div className="mb-3 flex items-center justify-between">
-                      <h3 className="text-[11px] font-medium tracking-[0.22em] text-[#F8F6F0]/60 uppercase">
-                        Explore More Countries
-                      </h3>
-                    </div>
-
-                    <div className="flex gap-3 overflow-x-auto pb-2">
-                      {otherCountries.map((other) => (
-                        <button
-                          key={other.id}
-                          onClick={() => onSelectCountry(other)}
-                          className="group w-36 shrink-0 overflow-hidden rounded-sm border border-[#F8F6F0]/12 bg-[#102A43]/35 text-left transition-colors hover:border-[#F5C76B]/50"
-                        >
-                          <div className="aspect-[16/10] w-full overflow-hidden">
-                            <img
-                              src={other.heroImage.url}
-                              alt={other.countryName}
-                              loading="lazy"
-                              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            />
-                          </div>
-                          <div className="px-2.5 py-2">
-                            <p className="truncate font-serif text-sm text-[#F8F6F0] group-hover:text-[#F5C76B]">
-                              <span className="mr-1.5">{other.flag}</span>
-                              {other.countryName}
-                            </p>
-                          </div>
-                        </button>
-                      ))}
-                    </div>
-                  </section>
-                </motion.div>
-              </AnimatePresence>
+          <Reveal className="mb-12">
+            <div className="ribbon">
+              <h3 className="font-hand text-3xl">Did you know?</h3>
+              <p className="mt-1 text-lg leading-relaxed">{country.culturalFact}</p>
             </div>
+          </Reveal>
 
-            {/* Footer Actions */}
-            <div className="flex flex-col gap-2.5 border-t border-[#F8F6F0]/10 px-6 py-4 sm:flex-row sm:px-8">
-              <button
-                onClick={onSelectAnother}
-                className="flex flex-1 items-center justify-center gap-2 rounded-full bg-[#B83232] px-5 py-2.5 text-xs font-medium tracking-[0.14em] text-[#F8F6F0] uppercase transition-colors hover:bg-[#cf3a3a]"
-              >
-                <span>Explore Another Country</span>
-                <ChevronRight className="h-3.5 w-3.5" />
-              </button>
-              <button
-                onClick={onClose}
-                className="flex items-center justify-center gap-2 rounded-full border border-[#F8F6F0]/20 bg-[#102A43]/40 px-5 py-2.5 text-xs tracking-[0.14em] text-[#F8F6F0]/85 uppercase transition-colors hover:border-[#F5C76B]/50 hover:text-[#F5C76B]"
-              >
-                <Globe className="h-3.5 w-3.5" />
-                <span>Return to Globe</span>
-              </button>
+          <Section title="Fun fact cards">
+            <FunFacts facts={FUN_FACTS[country.id]} />
+          </Section>
+
+          <Section title="Explore more countries">
+            <div className="flex gap-4 overflow-x-auto px-1 pt-2 pb-4">
+              {others.map((other) => (
+                <div key={other.id} className="w-36 shrink-0">
+                  <Stamp country={other} visited={visited.has(other.id)} onClick={() => onSelectCountry(other)} />
+                </div>
+              ))}
             </div>
-          </motion.aside>
-        </>
-      )}
-    </AnimatePresence>
+          </Section>
+        </div>
+      </div>
+
+      <div className="border-t border-[#1b2a4a]/15 px-5 py-3 sm:px-8">
+        <Passport visited={visited.size} total={allCountries.length} />
+        <div className="mt-3 flex gap-3">
+          <button onClick={onSelectAnother} className="btn btn-red flex-1">
+            <span className="gift-hover" aria-hidden="true">🎁</span>
+            Explore another country
+            <ChevronRight className="h-4 w-4" />
+          </button>
+          <button onClick={onClose} className="btn btn-paper" aria-label="Return to globe">
+            <Globe className="h-4 w-4" />
+            <span className="hidden sm:inline">Globe</span>
+          </button>
+        </div>
+      </div>
+    </>
   );
+}
+
+export function Passport({ visited, total }: { visited: number; total: number }) {
+  return (
+    <div>
+      <div className="flex justify-between text-sm ">
+        <span>🛷 Santa’s passport</span>
+        <span>
+          {visited} of {total} countries explored
+        </span>
+      </div>
+      <div
+        className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-[#1b2a4a]/12"
+        role="progressbar"
+        aria-label="Countries explored"
+        aria-valuenow={visited}
+        aria-valuemin={0}
+        aria-valuemax={total}
+      >
+        <div
+          className="candy h-full rounded-full transition-[width] duration-700"
+          style={{ width: `${(visited / total) * 100}%` }}
+        />
+      </div>
+    </div>
+  );
+}
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="mb-10">
+      <h3 className="mb-5 font-display text-2xl font-extrabold sm:text-3xl">{title}</h3>
+      {children}
+    </section>
+  );
+}
+
+/** Shows the whole photo over a soft blurred copy, so captions always match what is visible. */
+function Picture({ photo, eager = false }: { photo: Photo; eager?: boolean }) {
+  return (
+    <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/11]">
+      <img
+        src={photoUrl(photo.id, true)}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full scale-125 object-cover opacity-60 blur-2xl"
+      />
+      <img
+        src={photoUrl(photo.id)}
+        alt={photo.alt}
+        loading={eager ? 'eager' : 'lazy'}
+        className="photo-zoom relative h-full w-full object-contain"
+      />
+    </div>
+  );
+}
+
+function Gallery({ photos }: { photos: Photo[] }) {
+  const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const reduced = useReducedMotion();
+  const many = photos.length > 1;
+  const photo = photos[index];
+  const step = (n: number) => setIndex((i) => (i + n + photos.length) % photos.length);
+  const touch = useRef(0);
+
+  useEffect(() => {
+    if (!playing) return;
+    const t = window.setInterval(() => setIndex((i) => (i + 1) % photos.length), 5200);
+    return () => window.clearInterval(t);
+  }, [playing, photos.length]);
+
+  return (
+    <Reveal>
+      <figure>
+        <Tilt max={5}>
+          <div
+            className="photo-frame relative rounded-[2rem]"
+            onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
+            onTouchEnd={(e) => {
+              const d = e.changedTouches[0].clientX - touch.current;
+              if (many && Math.abs(d) > 50) step(d < 0 ? 1 : -1);
+            }}
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={photo.id}
+                initial={{ opacity: 0, scale: reduced ? 1 : 1.05 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.35 }}
+              >
+                <Picture photo={photo} />
+              </motion.div>
+            </AnimatePresence>
+            {many && (
+              <>
+                <button onClick={() => step(-1)} aria-label="Previous picture" className="round-btn absolute top-1/2 left-3 z-20 -translate-y-1/2">
+                  <ChevronLeft className="h-6 w-6" />
+                </button>
+                <button onClick={() => step(1)} aria-label="Next picture" className="round-btn absolute top-1/2 right-3 z-20 -translate-y-1/2">
+                  <ChevronRight className="h-6 w-6" />
+                </button>
+                <button onClick={() => setPlaying((v) => !v)} className="btn btn-paper absolute top-3 right-3 z-20 !py-1.5">
+                  {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+                  {playing ? 'Pause' : 'Play story'}
+                </button>
+              </>
+            )}
+          </div>
+        </Tilt>
+        <figcaption className="caption" aria-live="polite">
+          <strong className="mr-2 font-display text-[var(--red)]">{photo.title}</strong>
+          {photo.caption}
+        </figcaption>
+      </figure>
+      {many && (
+        <div className="mt-3 flex gap-2 overflow-x-auto p-1">
+          {photos.map((p, i) => (
+            <button
+              key={p.id}
+              onClick={() => {
+                setIndex(i);
+                setPlaying(false);
+              }}
+              aria-label={`Show picture: ${p.title}`}
+              aria-pressed={i === index}
+              className={`h-14 w-20 shrink-0 overflow-hidden rounded-xl border-[3px] transition ${
+                i === index ? 'border-[#ffd166]' : 'border-transparent opacity-60 hover:opacity-100'
+              }`}
+            >
+              <img src={photoUrl(p.id, true)} alt="" className="h-full w-full object-cover" />
+            </button>
+          ))}
+        </div>
+      )}
+    </Reveal>
+  );
+}
+
+/** Photo files that really show the named dish; every other food gets an illustration. */
+const FOOD_PHOTOS: Record<string, string> = {
+  '/images/germanfood1.jpg': 'germanfood1',
+  '/images/japanfood1.png': 'japanfood1',
+  '/images/japanfood2.png': 'japanfood2',
 };
+
+function Food({ food }: { food: FestiveFoodItem }) {
+  const photo = FOOD_PHOTOS[food.image];
+  return (
+    <article className="flex gap-4 py-5">
+      {photo ? (
+        <img src={photoUrl(photo, true)} alt={food.name} loading="lazy" className="plate object-cover" />
+      ) : (
+        <span className="plate" role="img" aria-label={`Drawing for ${food.name}`}>
+          {FOOD_ART[food.name] ?? '🍽️'}
+        </span>
+      )}
+      <div>
+        <h4 className="font-display text-xl font-bold">{food.name}</h4>
+        <p className="mt-1 leading-relaxed">{food.description}</p>
+        <p className="font-hand mt-1 text-2xl leading-tight text-[var(--green)]">{food.context}</p>
+      </div>
+    </article>
+  );
+}
